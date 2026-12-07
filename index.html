@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation English — Тренажёр слов</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cockpit: {
+                            950: '#070b14',
+                            900: '#0d1424',
+                            800: '#151f36',
+                            700: '#1f2d4d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle Cockpit Grid Background */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1424;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2d4d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.25s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-cockpit-950 text-slate-100 min-h-screen font-sans bg-grid flex flex-col selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-cockpit-900/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <i class="ph-fill ph-airplane-tilt text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-white">Aviation <span class="text-sky-400">Drill</span></h1>
+                    <p id="headerSubtitle" class="text-[11px] text-slate-400 font-medium">84 слова • До автоматизма</p>
+                </div>
+            </div>
+
+            <!-- Filter & Progress Pill -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Study Scope Selector -->
+                <div class="relative">
+                    <select id="scopeSelect" onchange="changeScope(this.value)" class="appearance-none bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-xs sm:text-sm font-medium rounded-xl pl-3 pr-8 py-2 text-slate-200 focus:outline-none focus:border-sky-400 transition cursor-pointer">
+                        <option value="all">Все слова (65)</option>
+                        <option value="unmastered">Только невыученные</option>
+                        <option value="starred">Избранные (⭐)</option>
+                    </select>
+                    <i class="ph ph-caret-down absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs"></i>
+                </div>
+
+                <!-- Mastered Counter -->
+                <div class="hidden sm:flex items-center gap-2 bg-cockpit-800/80 border border-slate-700/80 rounded-xl px-3 py-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <span class="text-xs text-slate-300 font-medium">Выучено: <strong id="headerMasteredCount" class="text-emerald-400 font-mono">0/65</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Units / Modules Selector Bar -->
+        <div class="max-w-5xl mx-auto px-4 pb-2.5 overflow-x-auto no-scrollbar">
+            <div id="unitsBar" class="flex items-center gap-2 min-w-max">
+                <!-- Unit pills injected dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <nav class="max-w-5xl mx-auto px-4 pb-2.5 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-max">
+                <button onclick="switchMode('flashcards')" id="tab-flashcards" class="mode-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                    <i class="ph-bold ph-cards text-base"></i>
+                    <span>Карточки</span>
+                </button>
+                <button onclick="switchMode('learn')" id="tab-learn" class="mode-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                    <i class="ph-bold ph-brain text-base"></i>
+                    <span>Заучивание</span>
+                </button>
+                <button onclick="switchMode('write')" id="tab-write" class="mode-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                    <i class="ph-bold ph-keyboard text-base"></i>
+                    <span>Письмо</span>
+                </button>
+                <button onclick="switchMode('match')" id="tab-match" class="mode-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                    <i class="ph-bold ph-squares-four text-base"></i>
+                    <span>Подбор</span>
+                </button>
+                <button onclick="switchMode('list')" id="tab-list" class="mode-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                    <i class="ph-bold ph-list-bullets text-base"></i>
+                    <span id="tabListLabel">Словарь</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Overall Progress Bar -->
+    <div class="w-full bg-cockpit-900 h-1.5">
+        <div id="globalProgressBar" class="bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 h-1.5 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+        <!-- Empty Scope Warning Banner (Hidden by default) -->
+        <div id="emptyScopeBanner" class="hidden flex-1 flex flex-col items-center justify-center text-center p-8 bg-cockpit-900/80 border border-slate-800 rounded-3xl">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-4">
+                <i class="ph-fill ph-trophy text-3xl text-emerald-400"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-2">В этой категории пусто!</h2>
+            <p id="emptyScopeText" class="text-slate-400 text-sm max-w-md mb-6">Поздравляем! Вы выучили все слова в выбранном фильтре или ещё не добавили слова в избранное.</p>
+            <button onclick="changeScope('all')" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
+                Вернуться ко всем 65 словам
+            </button>
+        </div>
+
+        <!-- ==================== MODE 1: FLASHCARDS ==================== -->
+        <section id="view-flashcards" class="mode-view flex-1 flex flex-col justify-between gap-5">
+            <!-- Controls Top -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-cockpit-900/70 border border-slate-800/80 px-4 py-2.5 rounded-2xl">
+                <div class="flex items-center gap-3">
+                    <span id="fcCounter" class="font-mono text-sm font-bold text-sky-400">1 / 65</span>
+                    <span id="fcStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">Новое</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleFcDirection()" id="fcDirBtn" class="px-3 py-1.5 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition" title="Сменить сторону карточки">
+                        <i class="ph-bold ph-arrows-left-right text-sky-400"></i>
+                        <span id="fcDirLabel">EN → RU</span>
+                    </button>
+                    <button onclick="shuffleFlashcards()" class="p-2 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-slate-300 hover:text-white transition" title="Перемешать карточки">
+                        <i class="ph-bold ph-shuffle text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3D Card Container -->
+            <div class="perspective-1000 w-full flex-1 min-h-[290px] sm:min-h-[340px] flex items-center justify-center my-1">
+                <div id="flashcardInner" onclick="flipCard()" class="relative w-full h-full min-h-[290px] sm:min-h-[340px] cursor-pointer transition-transform duration-500 transform-style-3d select-none">
+                    
+                    <!-- Front Side -->
+                    <div class="absolute inset-0 backface-hidden bg-gradient-to-b from-cockpit-800 to-cockpit-900 border border-slate-700/80 hover:border-sky-500/50 rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span id="fcFrontLang" class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-lg">English</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="event.stopPropagation(); speakCurrentCard()" id="fcFrontSpeakBtn" class="w-10 h-10 rounded-xl bg-cockpit-700/80 hover:bg-sky-500 hover:text-slate-950 text-sky-400 flex items-center justify-center transition" title="Озвучить">
+                                    <i class="ph-fill ph-speaker-high text-lg"></i>
+                                </button>
+                                <button onclick="event.stopPropagation(); toggleStarCurrent()" class="fc-star-btn w-10 h-10 rounded-xl bg-cockpit-700/80 hover:bg-amber-500/20 text-slate-400 flex items-center justify-center transition" title="В избранное">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center my-auto px-2">
+                            <p id="fcFrontText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug"></p>
+                            <p id="fcFrontSub" class="text-sm text-slate-400 mt-2 font-medium"></p>
+                        </div>
+
+                        <div class="text-center">
+                            <span class="text-xs text-slate-500 flex items-center justify-center gap-1.5">
+                                <i class="ph ph-hand-tap"></i> Нажмите на карточку или <kbd class="px-1.5 py-0.5 bg-cockpit-950 border border-slate-700 rounded text-[10px] font-mono">Пробел</kbd>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Back Side -->
+                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-slate-800 to-cockpit-900 border-2 border-sky-500/40 rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span id="fcBackLang" class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-lg">Перевод</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="event.stopPropagation(); speakCurrentCard()" class="w-10 h-10 rounded-xl bg-cockpit-700/80 hover:bg-sky-500 hover:text-slate-950 text-sky-400 flex items-center justify-center transition" title="Озвучить английское слово">
+                                    <i class="ph-fill ph-speaker-high text-lg"></i>
+                                </button>
+                                <button onclick="event.stopPropagation(); toggleStarCurrent()" class="fc-star-btn w-10 h-10 rounded-xl bg-cockpit-700/80 hover:bg-amber-500/20 text-slate-400 flex items-center justify-center transition" title="В избранное">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center my-auto px-2">
+                            <p id="fcBackText" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight leading-snug"></p>
+                            <p id="fcBackSub" class="text-sm sm:text-base text-slate-400 mt-3 font-medium"></p>
+                        </div>
+
+                        <div class="text-center">
+                            <span class="text-xs text-slate-400">Оцените, насколько уверенно вы знаете это слово:</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Action Buttons Bottom -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <button onclick="prevCard()" class="order-3 sm:order-1 py-3 px-4 rounded-2xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="ph-bold ph-arrow-left"></i> Назад
+                </button>
+                <button onclick="rateCard(false)" class="order-1 sm:order-2 py-3.5 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="ph-bold ph-x-circle text-lg"></i> Ещё учу <kbd class="hidden md:inline text-[10px] font-mono bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-500/30">1</kbd>
+                </button>
+                <button onclick="rateCard(true)" class="order-2 sm:order-3 py-3.5 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    <i class="ph-bold ph-check-circle text-lg"></i> Знаю! <kbd class="hidden md:inline text-[10px] font-mono bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-500/30">2</kbd>
+                </button>
+                <button onclick="nextCard()" class="order-4 py-3 px-4 rounded-2xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                    Далее <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: LEARN (MULTIPLE CHOICE) ==================== -->
+        <section id="view-learn" class="mode-view hidden flex-1 flex flex-col justify-between gap-5">
+            <!-- Header info -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-cockpit-900/70 border border-slate-800/80 px-4 py-3 rounded-2xl">
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-400">Осталось в раунде: <strong id="learnRemaining" class="text-sky-400 font-mono text-sm">0</strong></span>
+                    <span class="text-xs font-semibold text-slate-400">Серия: <strong id="learnStreak" class="text-amber-400 font-mono text-sm">0 🔥</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleLearnDirection()" class="px-3 py-1.5 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+                        <i class="ph-bold ph-arrows-left-right text-sky-400"></i>
+                        <span id="learnDirLabel">RU → EN</span>
+                    </button>
+                    <button onclick="initLearnMode()" class="p-2 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-slate-300 hover:text-white transition" title="Начать заново">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="learnQuestionBox" class="bg-cockpit-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6 flex-1">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span id="learnPromptHint" class="text-xs font-bold uppercase tracking-wider text-sky-400">Выберите правильный перевод</span>
+                        <h2 id="learnPromptText" class="text-2xl sm:text-3xl font-extrabold text-white mt-2 leading-snug">...</h2>
+                    </div>
+                    <button onclick="speakLearnWord()" id="learnSpeakBtn" class="shrink-0 w-11 h-11 rounded-2xl bg-cockpit-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 border border-slate-700 flex items-center justify-center transition" title="Озвучить">
+                        <i class="ph-fill ph-speaker-high text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- 4 Options Grid -->
+                <div id="learnOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-auto">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Feedback & Next Bar -->
+                <div id="learnFeedbackBar" class="min-h-[52px] flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                    <p id="learnFeedbackText" class="text-sm font-medium text-slate-400">Нажмите клавиши 1–4 для быстрого ответа</p>
+                    <button id="learnNextBtn" onclick="nextLearnQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition flex items-center gap-1.5">
+                        Дальше <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 3: WRITE (TYPING DRILL) ==================== -->
+        <section id="view-write" class="mode-view hidden flex-1 flex flex-col justify-between gap-5">
+            <!-- Top bar -->
+            <div class="flex items-center justify-between bg-cockpit-900/70 border border-slate-800/80 px-4 py-3 rounded-2xl">
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-400">В очереди: <strong id="writeRemaining" class="text-sky-400 font-mono text-sm">0</strong></span>
+                    <span class="text-xs font-semibold text-slate-400">Безошибочно: <strong id="writeStreak" class="text-emerald-400 font-mono text-sm">0</strong></span>
+                </div>
+                <button onclick="initWriteMode()" class="px-3 py-1.5 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition">
+                    <i class="ph-bold ph-arrow-counter-clockwise"></i> Сбросить очередь
+                </button>
+            </div>
+
+            <!-- Write Box -->
+            <div class="bg-cockpit-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl flex-1 flex flex-col justify-between gap-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Напишите на английском</span>
+                        <h2 id="writePromptText" class="text-2xl sm:text-4xl font-extrabold text-white mt-2 leading-tight">...</h2>
+                        <p id="writeHintBadge" class="text-xs text-slate-400 mt-2 font-mono"></p>
+                    </div>
+                    <button onclick="speakWriteWord()" class="shrink-0 w-11 h-11 rounded-2xl bg-cockpit-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 border border-slate-700 flex items-center justify-center transition" title="Подсказка: послушать произношение">
+                        <i class="ph-fill ph-speaker-high text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="space-y-4 my-auto">
+                    <form onsubmit="event.preventDefault(); handleWriteSubmit();" class="relative">
+                        <input type="text" id="writeInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                            placeholder="Введите слово по-английски..."
+                            class="w-full bg-cockpit-950 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-5 py-4 text-lg sm:text-xl font-mono text-white placeholder-slate-600 focus:outline-none transition">
+                    </form>
+
+                    <!-- Result Feedback Box -->
+                    <div id="writeResultBox" class="hidden rounded-2xl p-4 border">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span id="writeResultTitle" class="font-bold text-sm"></span>
+                            <button onclick="speakWriteWord()" class="text-xs text-sky-400 hover:underline flex items-center gap-1">
+                                <i class="ph-bold ph-speaker-high"></i> Послушать
+                            </button>
+                        </div>
+                        <p id="writeCorrectAnswer" class="font-mono text-base sm:text-lg font-bold text-white"></p>
+                        <p id="writeUserWrong" class="text-xs text-rose-300 mt-1 font-mono"></p>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="giveWriteLetterHint()" id="writeHintBtn" class="px-4 py-2.5 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 transition">
+                            <i class="ph-bold ph-lightbulb text-amber-400 mr-1"></i> Буква
+                        </button>
+                        <button type="button" onclick="skipWriteWord()" id="writeDontKnowBtn" class="px-4 py-2.5 rounded-xl bg-cockpit-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-xs sm:text-sm font-semibold text-slate-300 hover:text-rose-300 transition">
+                            Не знаю
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="handleWriteSubmit()" id="writeSubmitBtn" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-500/20 ml-auto">
+                        Проверить (Enter)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 4: MATCH GAME ==================== -->
+        <section id="view-match" class="mode-view hidden flex-1 flex flex-col gap-4">
+            <!-- Game Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-cockpit-900/80 border border-slate-800 px-4 py-3 rounded-2xl">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-bold ph-timer text-sky-400 text-lg"></i>
+                        <span id="matchTimer" class="font-mono text-lg sm:text-xl font-extrabold text-white">0.0 с</span>
+                    </div>
+                    <div class="text-xs text-slate-400 border-l border-slate-700 pl-4">
+                        Рекорд: <strong id="matchBestTime" class="text-amber-400 font-mono">—</strong>
+                    </div>
+                </div>
+                <button onclick="initMatchGame()" class="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <i class="ph-bold ph-arrows-clockwise"></i> Новый раунд (6 пар)
+                </button>
+            </div>
+
+            <!-- Match Grid -->
+            <div id="matchGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 flex-1 content-start">
+                <!-- 12 tiles injected via JS -->
+            </div>
+
+            <!-- Match Win Banner -->
+            <div id="matchWinBanner" class="hidden bg-gradient-to-br from-cockpit-800 to-cockpit-900 border-2 border-emerald-500/50 rounded-3xl p-8 text-center my-auto shadow-2xl animate-pop">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <i class="ph-fill ph-lightning text-4xl"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">Поле зачищено!</h2>
+                <p class="text-slate-400 text-sm mb-4">Ваше время: <strong id="matchFinalTime" class="text-emerald-400 font-mono text-lg">0.0 с</strong></p>
+                <p id="matchRecordBadge" class="hidden text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30 inline-block px-3 py-1 rounded-full mb-6">🏆 Новый личный рекорд!</p>
+                <div>
+                    <button onclick="initMatchGame()" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+                        Сыграть ещё раз
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 5: WORD LIST (GLOSSARY) ==================== -->
+        <section id="view-list" class="mode-view hidden flex-1 flex flex-col gap-4">
+            <!-- Search & Stats Bar -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-cockpit-900/80 border border-slate-800 p-3.5 rounded-2xl">
+                <div class="relative flex-1">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="listSearchInput" oninput="renderWordList()" placeholder="Поиск по английскому или русскому слову..."
+                        class="w-full bg-cockpit-950 border border-slate-700 focus:border-sky-400 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <button onclick="resetAllProgress()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
+                        Сбросить прогресс
+                    </button>
+                </div>
+            </div>
+
+            <!-- Words Container -->
+            <div id="wordListContainer" class="space-y-2 pb-8">
+                <!-- Word rows injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast / Confirmation Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cockpit-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-white mb-2">Сбросить весь прогресс?</h3>
+            <p class="text-sm text-slate-400 mb-6">Все отметки «Выучено», избранные звёздочки и рекорды времени будут очищены (пользовательские разделы сохранятся).</p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 text-slate-300 text-sm font-semibold">Отмена</button>
+                <button onclick="confirmResetAction()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold">Сбросить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Custom Unit / Bulk Words Modal -->
+    <div id="addUnitModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cockpit-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center">
+                        <i class="ph-bold ph-folder-plus text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white leading-tight">Добавить раздел / слова</h3>
+                        <p class="text-xs text-slate-400">Создайте новый Unit или пополните существующий</p>
+                    </div>
+                </div>
+                <button onclick="closeAddUnitModal()" class="w-8 h-8 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+            <!-- Target Unit Choice -->
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Куда добавить слова?</label>
+                    <select id="targetUnitSelect" onchange="toggleNewUnitTitleField()" class="w-full bg-cockpit-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                        <option value="NEW">+ Создать новый раздел (Unit)</option>
+                    </select>
+                </div>
+
+                <div id="newUnitTitleWrapper">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Название нового раздела</label>
+                    <input type="text" id="newUnitTitleInput" placeholder="Например: Unit 3: Двигатель и топливная система"
+                        class="w-full bg-cockpit-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold text-slate-300">Список слов (каждое с новой строки)</label>
+                        <span class="text-[11px] font-mono text-sky-400">формат: слово - перевод</span>
+                    </div>
+                    <textarea id="bulkWordsTextarea" rows="7" placeholder="engine - двигатель&#10;wing - крыло&#10;landing gear - шасси&#10;to refuel - заправлять топливом"
+                        class="w-full bg-cockpit-950 border border-slate-700 focus:border-sky-400 rounded-2xl p-3.5 text-sm font-mono text-white placeholder-slate-600 focus:outline-none leading-relaxed"></textarea>
+                    <p id="addUnitError" class="hidden text-xs text-rose-400 mt-1.5 font-medium"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <button id="deleteCustomUnitBtn" onclick="deleteSelectedCustomUnit()" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
+                    Удалить раздел
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="closeAddUnitModal()" class="px-4 py-2.5 rounded-xl bg-cockpit-800 hover:bg-cockpit-700 text-slate-300 text-sm font-semibold transition">Отмена</button>
+                    <button onclick="saveNewUnitOrWords()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold transition shadow-lg shadow-sky-500/20">
+                        Сохранить слова
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. BUILT-IN UNITS & AVIATION VOCABULARY
+        // ==========================================
+        const BUILTIN_UNITS = [
+            {
+                id: 'unit-1',
+                shortTitle: 'Unit 1',
+                title: 'Unit 1: Основы и конструкция ВС',
+                words: [
+                    { id: 1, en: "aircraft", ru: "самолёт, воздушное судно; суда", accepted: ["aircraft"] },
+                    { id: 2, en: "air hostess / cabin / flight attendant", ru: "бортпроводница", accepted: ["air hostess", "cabin attendant", "flight attendant", "air hostess / cabin / flight attendant"] },
+                    { id: 3, en: "steward", ru: "стюард", accepted: ["steward"] },
+                    { id: 4, en: "axe", ru: "топор", accepted: ["axe", "ax"] },
+                    { id: 5, en: "baggage (luggage)", ru: "багаж", accepted: ["baggage", "luggage", "baggage (luggage)"] },
+                    { id: 6, en: "baggage hold", ru: "багажный отсек, багажник", accepted: ["baggage hold"] },
+                    { id: 7, en: "belt", ru: "ремень, пояс", accepted: ["belt"] },
+                    { id: 8, en: "bolt", ru: "болт, затвор", accepted: ["bolt"] },
+                    { id: 9, en: "to brake", ru: "тормозить, тормоз", accepted: ["to brake", "brake"] },
+                    { id: 10, en: "captain", ru: "командир", accepted: ["captain"] },
+                    { id: 11, en: "cabin (compartment)", ru: "салон, отсек", accepted: ["cabin", "compartment", "cabin (compartment)"] },
+                    { id: 12, en: "cable", ru: "кабель", accepted: ["cable"] },
+                    { id: 13, en: "grounding cable", ru: "трос заземления", accepted: ["grounding cable"] },
+                    { id: 14, en: "cap", ru: "крышка", accepted: ["cap"] },
+                    { id: 15, en: "cargo (freight)", ru: "груз", accepted: ["cargo", "freight", "cargo (freight)"] },
+                    { id: 16, en: "cargo hold (compartment)", ru: "грузовой отсек", accepted: ["cargo hold", "cargo compartment", "cargo hold (compartment)"] },
+                    { id: 17, en: "to change", ru: "менять, заменять, смена, замена", accepted: ["to change", "change"] },
+                    { id: 18, en: "to check", ru: "проверять, проверка", accepted: ["to check", "check"] },
+                    { id: 19, en: "to close", ru: "закрывать", accepted: ["to close", "close"] },
+                    { id: 20, en: "cockpit", ru: "пилотская кабина", accepted: ["cockpit"] },
+                    { id: 21, en: "co-pilot", ru: "второй пилот", accepted: ["co-pilot", "copilot"] },
+                    { id: 22, en: "cord", ru: "тонкая верёвка", accepted: ["cord"] },
+                    { id: 23, en: "crew", ru: "экипаж", accepted: ["crew"] },
+                    { id: 24, en: "crew member", ru: "член экипажа", accepted: ["crew member"] },
+                    { id: 25, en: "duct", ru: "труба, трубопровод, канал, кабелепровод", accepted: ["duct"] },
+                    { id: 26, en: "engineer", ru: "инженер", accepted: ["engineer"] },
+                    { id: 27, en: "exit", ru: "выход", accepted: ["exit"] },
+                    { id: 28, en: "fin", ru: "киль", accepted: ["fin"] },
+                    { id: 29, en: "flap", ru: "закрылок", accepted: ["flap"] },
+                    { id: 30, en: "flight", ru: "полет, рейс", accepted: ["flight"] },
+                    { id: 31, en: "flight engineer", ru: "бортинженер", accepted: ["flight engineer"] },
+                    { id: 32, en: "to fly", ru: "летать", accepted: ["to fly", "fly"] },
+                    { id: 33, en: "freighter", ru: "грузовой самолёт", accepted: ["freighter"] },
+                    { id: 34, en: "fuse", ru: "предохранитель", accepted: ["fuse"] },
+                    { id: 35, en: "to give", ru: "давать", accepted: ["to give", "give"] },
+                    { id: 36, en: "to get", ru: "доставать, получать, доставлять, приносить", accepted: ["to get", "get"] },
+                    { id: 37, en: "to handle (a handle)", ru: "управлять (ручка, рукоятка)", accepted: ["to handle", "handle", "a handle", "to handle (a handle)"] },
+                    { id: 38, en: "hatch", ru: "люк", accepted: ["hatch"] },
+                    { id: 39, en: "hatch cover", ru: "крышка люка", accepted: ["hatch cover"] },
+                    { id: 40, en: "hammer", ru: "молоток", accepted: ["hammer"] },
+                    { id: 41, en: "helicopter", ru: "вертолёт", accepted: ["helicopter"] },
+                    { id: 42, en: "hold", ru: "отсек", accepted: ["hold"] },
+                    { id: 43, en: "hose", ru: "шланг", accepted: ["hose"] },
+                    { id: 44, en: "fuel hose", ru: "топливный шланг", accepted: ["fuel hose"] },
+                    { id: 45, en: "jack", ru: "домкрат", accepted: ["jack"] },
+                    { id: 46, en: "lid", ru: "крышка, колпак", accepted: ["lid"] },
+                    { id: 47, en: "life jacket", ru: "спасательный жилет", accepted: ["life jacket"] },
+                    { id: 48, en: "mechanic", ru: "механик", accepted: ["mechanic"] },
+                    { id: 49, en: "navigator", ru: "штурман", accepted: ["navigator"] },
+                    { id: 50, en: "to open", ru: "открывать", accepted: ["to open", "open"] },
+                    { id: 51, en: "passenger", ru: "пассажир", accepted: ["passenger"] },
+                    { id: 52, en: "passenger plane", ru: "пассажирский самолёт", accepted: ["passenger plane"] },
+                    { id: 53, en: "passenger cabin", ru: "пассажирский салон", accepted: ["passenger cabin"] },
+                    { id: 54, en: "plug", ru: "заглушка, пробка", accepted: ["plug"] },
+                    { id: 55, en: "nozzle plug", ru: "заглушка на сопло", accepted: ["nozzle plug"] },
+                    { id: 56, en: "radio-operator", ru: "бортрадист", accepted: ["radio-operator", "radio operator"] },
+                    { id: 57, en: "to replace", ru: "заменять", accepted: ["to replace", "replace"] },
+                    { id: 58, en: "rope", ru: "канат, трос", accepted: ["rope"] },
+                    { id: 59, en: "to send", ru: "посылать, отправлять", accepted: ["to send", "send"] },
+                    { id: 60, en: "slide", ru: "желоб", accepted: ["slide"] },
+                    { id: 61, en: "tip", ru: "кончик", accepted: ["tip"] },
+                    { id: 62, en: "tube", ru: "трубка, шланг", accepted: ["tube"] },
+                    { id: 63, en: "unit", ru: "агрегат", accepted: ["unit"] },
+                    { id: 64, en: "to use", ru: "использовать", accepted: ["to use", "use"] },
+                    { id: 65, en: "vest (амер.)", ru: "жилет", accepted: ["vest", "vest (амер.)"] }
+                ]
+            },
+            {
+                id: 'unit-2',
+                shortTitle: 'Unit 2',
+                title: 'Unit 2: Наземное обслуживание (начало)',
+                words: [
+                    { id: 101, en: "adapter", ru: "адаптер, переходник", accepted: ["adapter", "adaptor"] },
+                    { id: 102, en: "to adjust", ru: "регулировать", accepted: ["to adjust", "adjust"] },
+                    { id: 103, en: "Adjust the latch!", ru: "отрегулируйте замок!", accepted: ["adjust the latch", "adjust the latch!"] },
+                    { id: 104, en: "braking chock", ru: "тормозная колодка", accepted: ["braking chock"] },
+                    { id: 105, en: "box", ru: "коробка, ящик", accepted: ["box"] },
+                    { id: 106, en: "a bottle of nitrogen", ru: "баллон азота", accepted: ["a bottle of nitrogen", "bottle of nitrogen"] },
+                    { id: 107, en: "a bottle of oxygen", ru: "баллон кислорода", accepted: ["a bottle of oxygen", "bottle of oxygen"] },
+                    { id: 108, en: "bottle", ru: "бутылка, баллон", accepted: ["bottle"] },
+                    { id: 109, en: "to be on", ru: "быть включенным", accepted: ["to be on", "be on"] },
+                    { id: 110, en: "to be off", ru: "быть выключенным", accepted: ["to be off", "be off"] },
+                    { id: 111, en: "to be in order", ru: "быть в порядке", accepted: ["to be in order", "be in order"] },
+                    { id: 112, en: "to be out of order", ru: "быть не в порядке", accepted: ["to be out of order", "be out of order"] },
+                    { id: 113, en: "to be over", ru: "закончиться", accepted: ["to be over", "be over"] },
+                    { id: 114, en: "bucket", ru: "ведро", accepted: ["bucket"] },
+                    { id: 115, en: "to charge", ru: "зарядить (баллон)", accepted: ["to charge", "charge"] },
+                    { id: 116, en: "chemicals", ru: "химжидкость", accepted: ["chemicals", "chemical"] },
+                    { id: 117, en: "to chock", ru: "поставить колодки, колодка", accepted: ["to chock", "chock"] },
+                    { id: 118, en: "Chock the plane!", ru: "Встаньте на колодки!", accepted: ["chock the plane", "chock the plane!"] },
+                    { id: 119, en: "Chocks away!", ru: "Колодки убраны!", accepted: ["chocks away", "chocks away!"] }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE & PERSISTENCE (LocalStorage)
+        // ==========================================
+        const STORAGE_KEY = 'aviation_vocab_drill_v2';
+
+        let appState = {
+            masteredIds: [],     // Array of mastered word IDs
+            learningIds: [],     // Array of words currently being drilled / missed
+            starredIds: [],      // Array of starred word IDs
+            bestMatchTimes: {},  // Map: { [unitId]: bestSeconds }
+            customUnits: []      // Array of user-created units
+        };
+
+        let currentUnitId = 'unit-1'; // Default to Unit 1 so user starts structured learning right away
+        let currentMode = 'flashcards';
+        let currentScope = 'all'; // 'all' | 'unmastered' | 'starred'
+
+        // Flashcards state
+        let fcDeck = [];
+        let fcIndex = 0;
+        let fcIsFlipped = false;
+        let fcDirection = 'EN_RU'; // 'EN_RU' | 'RU_EN'
+
+        // Learn (Quiz) state
+        let learnQueue = [];
+        let learnCurrentWord = null;
+        let learnDirection = 'RU_EN'; // 'RU_EN' | 'EN_RU'
+        let learnStreak = 0;
+        let learnAnswered = false;
+
+        // Write state
+        let writeQueue = [];
+        let writeCurrentWord = null;
+        let writeStreak = 0;
+        let writeState = 'ANSWERING'; // 'ANSWERING' | 'REVIEWING'
+        let writeHintLevel = 0;
+
+        // Match state
+        let matchTiles = [];
+        let matchSelected = [];
+        let matchMatchedPairs = 0;
+        let matchTimerInterval = null;
+        let matchStartTime = 0;
+        let matchLock = false;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                } else {
+                    // Migrate v1 progress if present
+                    const oldRaw = localStorage.getItem('aviation_vocab_drill_v1');
+                    if (oldRaw) {
+                        const oldParsed = JSON.parse(oldRaw);
+                        appState.masteredIds = oldParsed.masteredIds || [];
+                        appState.learningIds = oldParsed.learningIds || [];
+                        appState.starredIds = oldParsed.starredIds || [];
+                        if (oldParsed.bestMatchTime) {
+                            appState.bestMatchTimes['unit-1'] = oldParsed.bestMatchTime;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load saved state:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+            updateGlobalProgressUI();
+            renderUnitsBar();
+        }
+
+        function getAllUnits() {
+            return [...BUILTIN_UNITS, ...(appState.customUnits || [])];
+        }
+
+        function getAllVocabWords() {
+            return getAllUnits().flatMap(u => u.words);
+        }
+
+        function getUnitWords(unitId) {
+            if (unitId === 'all') return getAllVocabWords();
+            const found = getAllUnits().find(u => u.id === unitId);
+            return found ? found.words : getAllVocabWords();
+        }
+
+        function getActivePool() {
+            const unitWords = getUnitWords(currentUnitId);
+            if (currentScope === 'unmastered') {
+                return unitWords.filter(w => !appState.masteredIds.includes(w.id));
+            }
+            if (currentScope === 'starred') {
+                return unitWords.filter(w => appState.starredIds.includes(w.id));
+            }
+            return [...unitWords];
+        }
+
+        // ==========================================
+        // 3. TEXT-TO-SPEECH (ENGLISH PRONUNCIATION)
+        // ==========================================
+        function speakEnglish(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            // Clean text for cleaner TTS reading (e.g. remove "(амер.)" or slash clutter)
+            const cleanText = text
+                .replace(/\(амер\.\)/gi, '')
+                .replace(/\//g, ', ')
+                .trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ==========================================
+        // 4. NAVIGATION, UNITS BAR & GLOBAL UI
+        // ==========================================
+        function renderUnitsBar() {
+            const bar = document.getElementById('unitsBar');
+            if (!bar) return;
+            bar.innerHTML = '';
+
+            const allWords = getAllVocabWords();
+            const allMastered = allWords.filter(w => appState.masteredIds.includes(w.id)).length;
+
+            // "Все разделы" button
+            const allBtn = document.createElement('button');
+            const isAllActive = currentUnitId === 'all';
+            allBtn.onclick = () => selectUnit('all');
+            allBtn.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                isAllActive
+                    ? 'bg-indigo-500/20 border-indigo-400 text-indigo-200 shadow-sm'
+                    : 'bg-cockpit-800/70 border-slate-700/80 text-slate-300 hover:bg-cockpit-800'
+            }`;
+            allBtn.innerHTML = `
+                <i class="ph-bold ph-books text-sm ${isAllActive ? 'text-indigo-300' : 'text-slate-400'}"></i>
+                <span>Все разделы</span>
+                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-md ${isAllActive ? 'bg-indigo-500/30 text-indigo-100' : 'bg-cockpit-950 text-slate-400'}">${allMastered}/${allWords.length}</span>
+            `;
+            bar.appendChild(allBtn);
+
+            // Individual Unit buttons
+            getAllUnits().forEach(unit => {
+                const uTotal = unit.words.length;
+                const uMastered = unit.words.filter(w => appState.masteredIds.includes(w.id)).length;
+                const isDone = uTotal > 0 && uMastered === uTotal;
+                const isActive = currentUnitId === unit.id;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectUnit(unit.id);
+                btn.title = unit.title;
+                btn.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                    isActive
+                        ? 'bg-sky-500/20 border-sky-400 text-sky-200 shadow-sm'
+                        : 'bg-cockpit-800/70 border-slate-700/80 text-slate-300 hover:bg-cockpit-800'
+                }`;
+                btn.innerHTML = `
+                    <span>${unit.shortTitle || unit.title}</span>
+                    <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-md ${
+                        isDone
+                            ? 'bg-emerald-500/25 text-emerald-300'
+                            : isActive
+                                ? 'bg-sky-500/30 text-sky-100'
+                                : 'bg-cockpit-950 text-slate-400'
+                    }">${uMastered}/${uTotal}</span>
+                `;
+                bar.appendChild(btn);
+            });
+
+            // "+ Добавить раздел" button
+            const addBtn = document.createElement('button');
+            addBtn.onclick = openAddUnitModal;
+            addBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-dashed border-slate-600 hover:border-sky-400 text-slate-400 hover:text-sky-300 bg-cockpit-900/50 transition';
+            addBtn.innerHTML = `<i class="ph-bold ph-plus"></i><span>Новый раздел</span>`;
+            bar.appendChild(addBtn);
+        }
+
+        function selectUnit(unitId) {
+            currentUnitId = unitId;
+            renderUnitsBar();
+            updateGlobalProgressUI();
+            refreshCurrentMode();
+        }
+
+        function updateGlobalProgressUI() {
+            const unitWords = getUnitWords(currentUnitId);
+            const total = unitWords.length;
+            const mastered = unitWords.filter(w => appState.masteredIds.includes(w.id)).length;
+            const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+            const activeUnitObj = currentUnitId === 'all'
+                ? { title: 'Все разделы' }
+                : getAllUnits().find(u => u.id === currentUnitId);
+
+            document.getElementById('headerSubtitle').textContent = `${activeUnitObj ? activeUnitObj.title : ''} • ${total} сл.`;
+            document.getElementById('headerMasteredCount').textContent = `${mastered}/${total}`;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+            document.getElementById('tabListLabel').textContent = `Словарь (${total})`;
+
+            // Update scope dropdown counts relative to selected unit
+            const unmasteredCount = total - mastered;
+            const starredCount = unitWords.filter(w => appState.starredIds.includes(w.id)).length;
+            const sel = document.getElementById('scopeSelect');
+            sel.options[0].text = `Все слова (${total})`;
+            sel.options[1].text = `Невыученные (${unmasteredCount})`;
+            sel.options[2].text = `Избранные ⭐ (${starredCount})`;
+        }
+
+        function changeScope(newScope) {
+            currentScope = newScope;
+            document.getElementById('scopeSelect').value = newScope;
+            refreshCurrentMode();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            if (matchTimerInterval) clearInterval(matchTimerInterval);
+
+            // Update tabs
+            document.querySelectorAll('.mode-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-lg', 'shadow-sky-500/20');
+                btn.classList.add('bg-cockpit-800/60', 'text-slate-300', 'hover:bg-cockpit-800');
+            });
+            const activeTab = document.getElementById(`tab-${mode}`);
+            activeTab.classList.remove('bg-cockpit-800/60', 'text-slate-300', 'hover:bg-cockpit-800');
+            activeTab.classList.add('bg-sky-500', 'text-slate-950', 'shadow-lg', 'shadow-sky-500/20');
+
+            refreshCurrentMode();
+        }
+
+        function refreshCurrentMode() {
+            // Hide all views & empty banner
+            document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
+            const emptyBanner = document.getElementById('emptyScopeBanner');
+            emptyBanner.classList.add('hidden');
+
+            const pool = getActivePool();
+            if (currentMode !== 'list' && pool.length === 0) {
+                emptyBanner.classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById(`view-${currentMode}`).classList.remove('hidden');
+
+            if (currentMode === 'flashcards') initFlashcards();
+            else if (currentMode === 'learn') initLearnMode();
+            else if (currentMode === 'write') initWriteMode();
+            else if (currentMode === 'match') initMatchGame();
+            else if (currentMode === 'list') renderWordList();
+        }
+
+        function markWordMastered(id, isMastered) {
+            if (isMastered) {
+                if (!appState.masteredIds.includes(id)) appState.masteredIds.push(id);
+                appState.learningIds = appState.learningIds.filter(x => x !== id);
+            } else {
+                appState.masteredIds = appState.masteredIds.filter(x => x !== id);
+                if (!appState.learningIds.includes(id)) appState.learningIds.push(id);
+            }
+            saveState();
+        }
+
+        function toggleStar(id) {
+            if (appState.starredIds.includes(id)) {
+                appState.starredIds = appState.starredIds.filter(x => x !== id);
+            } else {
+                appState.starredIds.push(id);
+            }
+            saveState();
+        }
+
+        // ==========================================
+        // 5. MODE 1: FLASHCARDS LOGIC
+        // ==========================================
+        function initFlashcards() {
+            fcDeck = getActivePool();
+            fcIndex = 0;
+            fcIsFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = fcDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+            }
+            fcIndex = 0;
+            fcIsFlipped = false;
+            renderFlashcard();
+        }
+
+        function toggleFcDirection() {
+            fcDirection = fcDirection === 'EN_RU' ? 'RU_EN' : 'EN_RU';
+            document.getElementById('fcDirLabel').textContent = fcDirection === 'EN_RU' ? 'EN → RU' : 'RU → EN';
+            fcIsFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (fcDeck.length === 0) return;
+            const word = fcDeck[fcIndex];
+            const inner = document.getElementById('flashcardInner');
+
+            if (fcIsFlipped) inner.classList.add('rotate-y-180');
+            else inner.classList.remove('rotate-y-180');
+
+            document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+            // Status badge
+            const badge = document.getElementById('fcStatusBadge');
+            if (appState.masteredIds.includes(word.id)) {
+                badge.textContent = '✓ Выучено';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            } else if (appState.learningIds.includes(word.id)) {
+                badge.textContent = 'В процессе';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            } else {
+                badge.textContent = 'Новое';
+                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
+            }
+
+            // Star icon state
+            const isStarred = appState.starredIds.includes(word.id);
+            document.querySelectorAll('.fc-star-btn').forEach(btn => {
+                btn.classList.toggle('text-amber-400', isStarred);
+                btn.classList.toggle('text-slate-400', !isStarred);
+            });
+
+            // Sides text
+            if (fcDirection === 'EN_RU') {
+                document.getElementById('fcFrontLang').textContent = 'English';
+                document.getElementById('fcFrontText').textContent = word.en;
+                document.getElementById('fcFrontSub').textContent = '';
+
+                document.getElementById('fcBackLang').textContent = 'Русский перевод';
+                document.getElementById('fcBackText').textContent = word.ru;
+                document.getElementById('fcBackSub').textContent = word.en;
+            } else {
+                document.getElementById('fcFrontLang').textContent = 'Русский';
+                document.getElementById('fcFrontText').textContent = word.ru;
+                document.getElementById('fcFrontSub').textContent = '';
+
+                document.getElementById('fcBackLang').textContent = 'English';
+                document.getElementById('fcBackText').textContent = word.en;
+                document.getElementById('fcBackSub').textContent = word.ru;
+            }
+        }
+
+        function flipCard() {
+            fcIsFlipped = !fcIsFlipped;
+            const inner = document.getElementById('flashcardInner');
+            if (fcIsFlipped) {
+                inner.classList.add('rotate-y-180');
+                if (fcDirection === 'RU_EN') speakCurrentCard();
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function speakCurrentCard() {
+            if (!fcDeck[fcIndex]) return;
+            speakEnglish(fcDeck[fcIndex].en);
+        }
+
+        function toggleStarCurrent() {
+            if (!fcDeck[fcIndex]) return;
+            toggleStar(fcDeck[fcIndex].id);
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            fcIsFlipped = false;
+            fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+            renderFlashcard();
+        }
+
+        function nextCard() {
+            fcIsFlipped = false;
+            fcIndex = (fcIndex + 1) % fcDeck.length;
+            renderFlashcard();
+        }
+
+        function rateCard(known) {
+            const word = fcDeck[fcIndex];
+            markWordMastered(word.id, known);
+
+            // If user is in 'unmastered' scope and marked as known, remove from active deck
+            if (currentScope === 'unmastered' && known) {
+                fcDeck.splice(fcIndex, 1);
+                if (fcDeck.length === 0) {
+                    refreshCurrentMode();
+                    return;
+                }
+                if (fcIndex >= fcDeck.length) fcIndex = 0;
+                fcIsFlipped = false;
+                renderFlashcard();
+            } else {
+                nextCard();
+            }
+        }
+
+        // ==========================================
+        // 6. MODE 2: LEARN (SPACED REPETITION QUIZ)
+        // ==========================================
+        function initLearnMode() {
+            const pool = getActivePool();
+            learnQueue = [...pool].sort(() => Math.random() - 0.5);
+            learnStreak = 0;
+            nextLearnQuestion();
+        }
+
+        function toggleLearnDirection() {
+            learnDirection = learnDirection === 'RU_EN' ? 'EN_RU' : 'RU_EN';
+            document.getElementById('learnDirLabel').textContent = learnDirection === 'RU_EN' ? 'RU → EN' : 'EN → RU';
+            if (learnCurrentWord) renderLearnQuestion();
+        }
+
+        function nextLearnQuestion() {
+            if (learnQueue.length === 0) {
+                // Round finished! Refill with active pool
+                const pool = getActivePool();
+                if (pool.length === 0) {
+                    refreshCurrentMode();
+                    return;
+                }
+                learnQueue = [...pool].sort(() => Math.random() - 0.5);
+            }
+            learnCurrentWord = learnQueue[0];
+            learnAnswered = false;
+            renderLearnQuestion();
+        }
+
+        function renderLearnQuestion() {
+            document.getElementById('learnRemaining').textContent = learnQueue.length;
+            document.getElementById('learnStreak').textContent = `${learnStreak} 🔥`;
+
+            const promptText = learnDirection === 'RU_EN' ? learnCurrentWord.ru : learnCurrentWord.en;
+            document.getElementById('learnPromptText').textContent = promptText;
+            document.getElementById('learnPromptHint').textContent = learnDirection === 'RU_EN'
+                ? 'Выберите английский термин'
+                : 'Выберите русский перевод';
+
+            if (learnDirection === 'EN_RU') {
+                speakEnglish(learnCurrentWord.en);
+            }
+
+            // Pick 3 distractors from current unit (or global pool if unit has < 4 words)
+            const unitPool = getUnitWords(currentUnitId);
+            const distractorSource = unitPool.length >= 4 ? unitPool : getAllVocabWords();
+            const distractors = distractorSource
+                .filter(w => w.id !== learnCurrentWord.id)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+
+            const options = [learnCurrentWord, ...distractors].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('learnOptionsGrid');
+            grid.innerHTML = '';
+
+            options.forEach((opt, idx) => {
+                const label = learnDirection === 'RU_EN' ? opt.en : opt.ru;
+                const btn = document.createElement('button');
+                btn.id = `learn-opt-${idx}`;
+                btn.dataset.wordId = opt.id;
+                btn.onclick = () => selectLearnOption(opt.id, btn);
+                btn.className = 'text-left p-4 rounded-2xl bg-cockpit-800 hover:bg-cockpit-700 border-2 border-slate-700/80 transition-all flex items-center gap-3 group';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 shrink-0 rounded-lg bg-cockpit-950 border border-slate-700 text-xs font-mono font-bold text-slate-400 group-hover:text-sky-400 flex items-center justify-center">${idx + 1}</span>
+                    <span class="font-semibold text-sm sm:text-base text-slate-100 leading-snug">${label}</span>
+                `;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('learnFeedbackText').textContent = 'Нажмите 1–4 на клавиатуре или выберите вариант';
+            document.getElementById('learnFeedbackText').className = 'text-sm font-medium text-slate-400';
+            document.getElementById('learnNextBtn').classList.add('hidden');
+        }
+
+        function selectLearnOption(selectedId, clickedBtn) {
+            if (learnAnswered) return;
+            learnAnswered = true;
+
+            const isCorrect = selectedId === learnCurrentWord.id;
+            const buttons = document.querySelectorAll('#learnOptionsGrid button');
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                const wId = Number(btn.dataset.wordId);
+                if (wId === learnCurrentWord.id) {
+                    btn.classList.remove('bg-cockpit-800', 'border-slate-700/80');
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-200');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.remove('bg-cockpit-800', 'border-slate-700/80');
+                    btn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-200', 'animate-shake');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            speakEnglish(learnCurrentWord.en);
+
+            if (isCorrect) {
+                learnStreak++;
+                learnQueue.shift(); // Remove from round queue
+                markWordMastered(learnCurrentWord.id, true);
+                document.getElementById('learnFeedbackText').textContent = 'Отлично! В точку!';
+                document.getElementById('learnFeedbackText').className = 'text-sm font-bold text-emerald-400';
+                setTimeout(() => {
+                    if (currentMode === 'learn' && learnAnswered) nextLearnQuestion();
+                }, 850);
+            } else {
+                learnStreak = 0;
+                markWordMastered(learnCurrentWord.id, false);
+                // Re-insert missed word 2 positions later so it drills again immediately!
+                const missed = learnQueue.shift();
+                const insertPos = Math.min(2, learnQueue.length);
+                learnQueue.splice(insertPos, 0, missed);
+
+                document.getElementById('learnFeedbackText').textContent = 'Ошибка — слово вернётся через пару вопросов!';
+                document.getElementById('learnFeedbackText').className = 'text-sm font-bold text-rose-400';
+                document.getElementById('learnNextBtn').classList.remove('hidden');
+            }
+        }
+
+        function speakLearnWord() {
+            if (learnCurrentWord) speakEnglish(learnCurrentWord.en);
+        }
+
+        // ==========================================
+        // 7. MODE 3: WRITE (TYPING DRILL)
+        // ==========================================
+        function initWriteMode() {
+            const pool = getActivePool();
+            writeQueue = [...pool].sort(() => Math.random() - 0.5);
+            writeStreak = 0;
+            loadNextWriteWord();
+        }
+
+        function loadNextWriteWord() {
+            if (writeQueue.length === 0) {
+                const pool = getActivePool();
+                if (pool.length === 0) {
+                    refreshCurrentMode();
+                    return;
+                }
+                writeQueue = [...pool].sort(() => Math.random() - 0.5);
+            }
+
+            writeCurrentWord = writeQueue[0];
+            writeState = 'ANSWERING';
+            writeHintLevel = 0;
+
+            document.getElementById('writeRemaining').textContent = writeQueue.length;
+            document.getElementById('writeStreak').textContent = writeStreak;
+            document.getElementById('writePromptText').textContent = writeCurrentWord.ru;
+            document.getElementById('writeHintBadge').textContent = '';
+
+            const input = document.getElementById('writeInput');
+            input.value = '';
+            input.disabled = false;
+            input.className = 'w-full bg-cockpit-950 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-5 py-4 text-lg sm:text-xl font-mono text-white placeholder-slate-600 focus:outline-none transition';
+            input.focus();
+
+            document.getElementById('writeResultBox').classList.add('hidden');
+            document.getElementById('writeSubmitBtn').textContent = 'Проверить (Enter)';
+            document.getElementById('writeHintBtn').classList.remove('hidden');
+            document.getElementById('writeDontKnowBtn').classList.remove('hidden');
+        }
+
+        function normalizeAnswer(str) {
+            return str
+                .toLowerCase()
+                .trim()
+                .replace(/[!?.]+$/g, '')
+                .replace(/\s+/g, ' ')
+                .replace(/^to\s+/, ''); // Forgive omitting 'to ' for verbs while still accepting 'to verb'
+        }
+
+        function handleWriteSubmit() {
+            if (writeState === 'REVIEWING') {
+                loadNextWriteWord();
+                return;
+            }
+
+            const input = document.getElementById('writeInput');
+            const userVal = input.value.trim();
+            if (!userVal) return;
+
+            const normalizedUser = normalizeAnswer(userVal);
+            const isCorrect = writeCurrentWord.accepted.some(acc => normalizeAnswer(acc) === normalizedUser);
+
+            showWriteEvaluation(isCorrect, userVal);
+        }
+
+        function skipWriteWord() {
+            if (writeState === 'REVIEWING') return;
+            showWriteEvaluation(false, '(пропущено)');
+        }
+
+        function giveWriteLetterHint() {
+            if (!writeCurrentWord || writeState !== 'ANSWERING') return;
+            const primary = writeCurrentWord.accepted[0];
+            writeHintLevel = Math.min(writeHintLevel + 1, primary.length);
+            const revealed = primary.slice(0, writeHintLevel);
+            const masked = primary.slice(writeHintLevel).replace(/[a-zA-Zа-яА-Я]/g, '•');
+            document.getElementById('writeHintBadge').textContent = `Подсказка: ${revealed}${masked}`;
+            document.getElementById('writeInput').focus();
+        }
+
+        function showWriteEvaluation(isCorrect, userTyped) {
+            writeState = 'REVIEWING';
+            const input = document.getElementById('writeInput');
+            input.disabled = true;
+
+            const resBox = document.getElementById('writeResultBox');
+            const resTitle = document.getElementById('writeResultTitle');
+            const resCorrect = document.getElementById('writeCorrectAnswer');
+            const resWrong = document.getElementById('writeUserWrong');
+
+            resBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/40', 'bg-rose-500/10', 'border-rose-500/40');
+            speakEnglish(writeCurrentWord.en);
+
+            if (isCorrect) {
+                writeStreak++;
+                writeQueue.shift();
+                markWordMastered(writeCurrentWord.id, true);
+
+                input.classList.add('border-emerald-500', 'text-emerald-300');
+                resBox.classList.add('bg-emerald-500/10', 'border-emerald-500/40');
+                resTitle.textContent = '✓ Правильно!';
+                resTitle.className = 'font-bold text-sm text-emerald-400';
+                resCorrect.textContent = writeCurrentWord.en;
+                resWrong.textContent = '';
+
+                setTimeout(() => {
+                    if (currentMode === 'write' && writeState === 'REVIEWING') {
+                        loadNextWriteWord();
+                    }
+                }, 950);
+            } else {
+                writeStreak = 0;
+                markWordMastered(writeCurrentWord.id, false);
+                const missed = writeQueue.shift();
+                writeQueue.splice(Math.min(2, writeQueue.length), 0, missed);
+
+                input.classList.add('border-rose-500', 'text-rose-300', 'animate-shake');
+                resBox.classList.add('bg-rose-500/10', 'border-rose-500/40');
+                resTitle.textContent = '✗ Запомните правильное написание:';
+                resTitle.className = 'font-bold text-sm text-rose-400';
+                resCorrect.textContent = writeCurrentWord.en;
+                resWrong.textContent = `Ваш ответ: ${userTyped}`;
+            }
+
+            document.getElementById('writeHintBtn').classList.add('hidden');
+            document.getElementById('writeDontKnowBtn').classList.add('hidden');
+            document.getElementById('writeSubmitBtn').textContent = 'Продолжить (Enter)';
+        }
+
+        function speakWriteWord() {
+            if (writeCurrentWord) speakEnglish(writeCurrentWord.en);
+        }
+
+        // ==========================================
+        // 8. MODE 4: MATCH GAME (TIMED SPEED DRILL)
+        // ==========================================
+        function initMatchGame() {
+            if (matchTimerInterval) clearInterval(matchTimerInterval);
+
+            document.getElementById('matchWinBanner').classList.add('hidden');
+            document.getElementById('matchRecordBadge').classList.add('hidden');
+            const grid = document.getElementById('matchGrid');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            const bestForUnit = appState.bestMatchTimes ? appState.bestMatchTimes[currentUnitId] : null;
+            document.getElementById('matchBestTime').textContent = bestForUnit
+                ? `${bestForUnit.toFixed(1)} с`
+                : '—';
+
+            // Select up to 6 words from active pool (or fill from unit/global pool if < 6)
+            let pool = getActivePool();
+            if (pool.length < 6) {
+                const fallbackSource = getUnitWords(currentUnitId).length >= 6 ? getUnitWords(currentUnitId) : getAllVocabWords();
+                const extra = fallbackSource.filter(w => !pool.some(p => p.id === w.id));
+                pool = [...pool, ...extra.sort(() => Math.random() - 0.5)].slice(0, 6);
+            } else {
+                pool = pool.sort(() => Math.random() - 0.5).slice(0, 6);
+            }
+
+            const targetPairsCount = pool.length;
+            matchTiles = [];
+            pool.forEach(word => {
+                matchTiles.push({ uid: `en-${word.id}`, pairId: word.id, text: word.en, lang: 'en', matched: false });
+                matchTiles.push({ uid: `ru-${word.id}`, pairId: word.id, text: word.ru, lang: 'ru', matched: false });
+            });
+            matchTiles.sort(() => Math.random() - 0.5);
+
+            matchSelected = [];
+            matchMatchedPairs = 0;
+            matchLock = false;
+
+            matchTiles.forEach((tile, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `match-tile-${idx}`;
+                btn.onclick = () => handleMatchClick(idx);
+                btn.className = 'min-h-[84px] sm:min-h-[100px] p-3 rounded-2xl bg-cockpit-800 hover:bg-cockpit-700 border-2 border-slate-700/80 text-xs sm:text-sm font-bold text-slate-100 flex items-center justify-center text-center leading-snug transition-all select-none shadow-md active:scale-95';
+                btn.textContent = tile.text;
+                grid.appendChild(btn);
+            });
+
+            matchStartTime = performance.now();
+            matchTimerInterval = setInterval(() => {
+                const elapsed = (performance.now() - matchStartTime) / 1000;
+                document.getElementById('matchTimer').textContent = `${elapsed.toFixed(1)} с`;
+            }, 100);
+        }
+
+        function handleMatchClick(idx) {
+            if (matchLock) return;
+            const tile = matchTiles[idx];
+            if (tile.matched) return;
+
+            const btn = document.getElementById(`match-tile-${idx}`);
+
+            // Deselect if clicked same tile twice
+            if (matchSelected.length === 1 && matchSelected[0].idx === idx) {
+                btn.classList.remove('border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+                btn.classList.add('border-slate-700/80', 'bg-cockpit-800');
+                matchSelected = [];
+                return;
+            }
+
+            if (tile.lang === 'en') speakEnglish(tile.text);
+
+            btn.classList.remove('border-slate-700/80', 'bg-cockpit-800');
+            btn.classList.add('border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+            matchSelected.push({ idx, tile, btn });
+
+            if (matchSelected.length === 2) {
+                const [first, second] = matchSelected;
+                if (first.tile.pairId === second.tile.pairId && first.tile.lang !== second.tile.lang) {
+                    // Match!
+                    first.tile.matched = true;
+                    second.tile.matched = true;
+                    first.btn.classList.remove('border-sky-400', 'bg-sky-500/20');
+                    second.btn.classList.remove('border-sky-400', 'bg-sky-500/20');
+                    first.btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-300', 'scale-95', 'opacity-40', 'pointer-events-none');
+                    second.btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-300', 'scale-95', 'opacity-40', 'pointer-events-none');
+
+                    matchSelected = [];
+                    matchMatchedPairs++;
+
+                    if (matchMatchedPairs === targetPairsCount) {
+                        finishMatchGame();
+                    }
+                } else {
+                    // Mismatch
+                    matchLock = true;
+                    first.btn.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+                    second.btn.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+
+                    setTimeout(() => {
+                        [first.btn, second.btn].forEach(b => {
+                            b.classList.remove('border-sky-400', 'bg-sky-500/20', 'text-sky-200', 'border-rose-500', 'bg-rose-500/20', 'animate-shake');
+                            b.classList.add('border-slate-700/80', 'bg-cockpit-800');
+                        });
+                        matchSelected = [];
+                        matchLock = false;
+                    }, 420);
+                }
+            }
+        }
+
+        function finishMatchGame() {
+            clearInterval(matchTimerInterval);
+            const finalSec = (performance.now() - matchStartTime) / 1000;
+            document.getElementById('matchTimer').textContent = `${finalSec.toFixed(1)} с`;
+            document.getElementById('matchFinalTime').textContent = `${finalSec.toFixed(1)} с`;
+
+            if (!appState.bestMatchTimes) appState.bestMatchTimes = {};
+            const prevBest = appState.bestMatchTimes[currentUnitId];
+
+            if (!prevBest || finalSec < prevBest) {
+                appState.bestMatchTimes[currentUnitId] = finalSec;
+                saveState();
+                document.getElementById('matchBestTime').textContent = `${finalSec.toFixed(1)} с`;
+                document.getElementById('matchRecordBadge').classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                document.getElementById('matchGrid').classList.add('hidden');
+                document.getElementById('matchWinBanner').classList.remove('hidden');
+            }, 350);
+        }
+
+        // ==========================================
+        // 9. MODE 5: FULL GLOSSARY LIST
+        // ==========================================
+        function renderWordList() {
+            const query = document.getElementById('listSearchInput').value.toLowerCase().trim();
+            const container = document.getElementById('wordListContainer');
+            container.innerHTML = '';
+
+            const basePool = getActivePool();
+            const filtered = basePool.filter(w =>
+                w.en.toLowerCase().includes(query) || w.ru.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">Ничего не найдено по запросу «${query}»</div>`;
+                return;
+            }
+
+            filtered.forEach(word => {
+                const isMastered = appState.masteredIds.includes(word.id);
+                const isStarred = appState.starredIds.includes(word.id);
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 bg-cockpit-900/90 hover:bg-cockpit-800/80 border border-slate-800/90 px-4 py-3 rounded-2xl transition';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <button onclick="speakEnglish('${word.en.replace(/'/g, "\\'")}')" class="w-9 h-9 shrink-0 rounded-xl bg-cockpit-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 flex items-center justify-center transition" title="Озвучить">
+                            <i class="ph-fill ph-speaker-high"></i>
+                        </button>
+                        <div class="min-w-0 flex-1 grid grid-cols-1 sm:grid-cols-2 gap-0.5 sm:gap-4">
+                            <p class="font-bold text-sm sm:text-base text-white truncate">${word.en}</p>
+                            <p class="text-xs sm:text-sm text-slate-400 truncate">${word.ru}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="toggleStar(${word.id}); renderWordList();" class="w-9 h-9 rounded-xl bg-cockpit-800/80 hover:bg-amber-500/20 flex items-center justify-center transition ${isStarred ? 'text-amber-400' : 'text-slate-500'}" title="В избранное">
+                            <i class="ph-fill ph-star"></i>
+                        </button>
+                        <button onclick="markWordMastered(${word.id}, ${!isMastered}); renderWordList();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${isMastered ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-cockpit-800 border-slate-700 text-slate-400 hover:text-white'}" title="Отметить выученным">
+                            ${isMastered ? '✓ Выучено' : 'Учить'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function resetAllProgress() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmResetAction() {
+            appState.masteredIds = [];
+            appState.learningIds = [];
+            appState.starredIds = [];
+            appState.bestMatchTimes = {};
+            saveState();
+            closeConfirmModal();
+            refreshCurrentMode();
+        }
+
+        // ==========================================
+        // 9.5 CUSTOM UNITS & BULK IMPORT MODAL
+        // ==========================================
+        function openAddUnitModal() {
+            const select = document.getElementById('targetUnitSelect');
+            select.innerHTML = '<option value="NEW">+ Создать новый раздел (Unit)</option>';
+
+            (appState.customUnits || []).forEach(u => {
+                const opt = document.createElement('option');
+                opt.value = u.id;
+                opt.textContent = `Добавить в: ${u.title} (${u.words.length} сл.)`;
+                select.appendChild(opt);
+            });
+
+            // Pre-select current unit if it is a custom one
+            if ((appState.customUnits || []).some(u => u.id === currentUnitId)) {
+                select.value = currentUnitId;
+            } else {
+                select.value = 'NEW';
+            }
+
+            const nextUnitNum = getAllUnits().length + 1;
+            document.getElementById('newUnitTitleInput').value = `Unit ${nextUnitNum}`;
+            document.getElementById('bulkWordsTextarea').value = '';
+            document.getElementById('addUnitError').classList.add('hidden');
+            toggleNewUnitTitleField();
+            document.getElementById('addUnitModal').classList.remove('hidden');
+        }
+
+        function closeAddUnitModal() {
+            document.getElementById('addUnitModal').classList.add('hidden');
+        }
+
+        function toggleNewUnitTitleField() {
+            const val = document.getElementById('targetUnitSelect').value;
+            const titleWrap = document.getElementById('newUnitTitleWrapper');
+            const delBtn = document.getElementById('deleteCustomUnitBtn');
+            if (val === 'NEW') {
+                titleWrap.classList.remove('hidden');
+                delBtn.classList.add('hidden');
+            } else {
+                titleWrap.classList.add('hidden');
+                delBtn.classList.remove('hidden');
+            }
+        }
+
+        function buildAcceptedVariants(enRaw) {
+            const variants = new Set([enRaw.toLowerCase().trim()]);
+            // Strip parenthetical notes like "(амер.)"
+            const noParens = enRaw.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+            if (noParens) variants.add(noParens.toLowerCase());
+            // Split slash alternatives
+            enRaw.split('/').forEach(part => {
+                const clean = part.replace(/\([^)]*\)/g, '').trim().toLowerCase();
+                if (clean) variants.add(clean);
+            });
+            return Array.from(variants);
+        }
+
+        function saveNewUnitOrWords() {
+            const target = document.getElementById('targetUnitSelect').value;
+            const rawLines = document.getElementById('bulkWordsTextarea').value.split('\n');
+            const errEl = document.getElementById('addUnitError');
+
+            const parsedWords = [];
+            let baseId = Date.now();
+
+            rawLines.forEach((line, idx) => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                // Split by -, —, – or =
+                const match = trimmed.match(/^(.+?)\s*[-—–=]\s*(.+)$/);
+                if (match) {
+                    const en = match[1].trim();
+                    const ru = match[2].trim();
+                    if (en && ru) {
+                        parsedWords.push({
+                            id: baseId + idx,
+                            en,
+                            ru,
+                            accepted: buildAcceptedVariants(en)
+                        });
+                    }
+                }
+            });
+
+            if (parsedWords.length === 0) {
+                errEl.textContent = 'Не найдено ни одной пары. Используйте формат: английское слово - перевод (каждое с новой строки).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!appState.customUnits) appState.customUnits = [];
+
+            if (target === 'NEW') {
+                const titleInput = document.getElementById('newUnitTitleInput').value.trim();
+                const fullTitle = titleInput || `Unit ${getAllUnits().length + 1}`;
+                const shortMatch = fullTitle.match(/^(Unit\s*\d+)/i);
+                const shortTitle = shortMatch ? shortMatch[1] : fullTitle.slice(0, 14);
+                const newId = 'custom-' + Date.now();
+
+                appState.customUnits.push({
+                    id: newId,
+                    shortTitle,
+                    title: fullTitle,
+                    words: parsedWords
+                });
+                currentUnitId = newId;
+            } else {
+                const unitObj = appState.customUnits.find(u => u.id === target);
+                if (unitObj) {
+                    unitObj.words.push(...parsedWords);
+                    currentUnitId = unitObj.id;
+                }
+            }
+
+            saveState();
+            closeAddUnitModal();
+            refreshCurrentMode();
+        }
+
+        function deleteSelectedCustomUnit() {
+            const target = document.getElementById('targetUnitSelect').value;
+            if (!target || target === 'NEW') return;
+            appState.customUnits = (appState.customUnits || []).filter(u => u.id !== target);
+            if (currentUnitId === target) currentUnitId = 'unit-1';
+            saveState();
+            closeAddUnitModal();
+            refreshCurrentMode();
+        }
+
+        // ==========================================
+        // 10. KEYBOARD SHORTCUTS FOR SPEED DRILLING
+        // ==========================================
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                if (e.key === 'Enter' && currentMode === 'write' && writeState === 'REVIEWING') {
+                    e.preventDefault();
+                    loadNextWriteWord();
+                }
+                return;
+            }
+
+            if (currentMode === 'flashcards') {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCard();
+                } else if (e.key === 'ArrowRight') {
+                    nextCard();
+                } else if (e.key === 'ArrowLeft') {
+                    prevCard();
+                } else if (e.key === '1') {
+                    rateCard(false);
+                } else if (e.key === '2') {
+                    rateCard(true);
+                }
+            } else if (currentMode === 'learn') {
+                if (['1', '2', '3', '4'].includes(e.key)) {
+                    const idx = Number(e.key) - 1;
+                    const btn = document.getElementById(`learn-opt-${idx}`);
+                    if (btn && !learnAnswered) btn.click();
+                } else if (e.key === 'Enter' && learnAnswered) {
+                    nextLearnQuestion();
+                }
+            } else if (currentMode === 'write') {
+                if (e.key === 'Enter' && writeState === 'REVIEWING') {
+                    loadNextWriteWord();
+                }
+            }
+        });
+
+        // ==========================================
+        // 11. BOOTSTRAP APP
+        // ==========================================
+        window.onload = () => {
+            loadState();
+            renderUnitsBar();
+            updateGlobalProgressUI();
+            switchMode('flashcards');
+        };
+    </script>
+</body>
+</html>
