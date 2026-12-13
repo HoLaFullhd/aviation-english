@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AeroVocab — Авиационный английский (Гречихина, Мягких)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            aero: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D Flip Card Styles */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .flip-card-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    /* Tap highlight removal on mobile */
+    * { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased transition-colors duration-200 selection:bg-sky-500/30">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button id="brandBtn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">AeroVocab</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Гречихина, Мягких</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div id="globalStatsBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="globalLearnedText">0 / 0 изучено</span>
+        </div>
+        <button id="themeToggle" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-slate-700">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="max-w-5xl mx-auto px-4 py-6 pb-16">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Custom Confirmation / Toast Modal (Never uses alert/confirm) -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-bold mb-2">Подтверждение</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
+      <div class="flex justify-end gap-2.5">
+        <button id="modalCancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Отмена</button>
+        <button id="modalConfirm" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE TEXTBOOK VOCABULARY DATA ("Гречихина, Мягких")
+    // =========================================================================
+    const UNITS_DATA = [
+      {
+        id: 'u1',
+        badge: 'Unit 1',
+        title: 'Базовая лексика и экипаж',
+        words: [
+          ['aircraft', 'самолёт, воздушное судно; суда'],
+          ['air hostess / cabin / flight attendant', 'бортпроводница'],
+          ['steward', 'стюард'],
+          ['axe', 'топор'],
+          ['baggage (luggage)', 'багаж'],
+          ['baggage hold', 'багажный отсек, багажник'],
+          ['belt', 'ремень, пояс'],
+          ['bolt', 'болт, затвор'],
+          ['to brake', 'тормозить, тормоз'],
+          ['captain', 'командир'],
+          ['cabin (compartment)', 'салон, отсек'],
+          ['cable', 'кабель'],
+          ['grounding cable', 'трос заземления'],
+          ['cap', 'крышка'],
+          ['cargo (freight)', 'груз'],
+          ['cargo hold (compartment)', 'грузовой отсек'],
+          ['to change', 'менять, заменять, смена, замена'],
+          ['to check', 'проверять, проверка'],
+          ['to close', 'закрывать'],
+          ['cockpit', 'пилотская кабина'],
+          ['co-pilot', 'второй пилот'],
+          ['cord', 'тонкая верёвка'],
+          ['crew', 'экипаж'],
+          ['crew member', 'член экипажа'],
+          ['duct', 'труба, трубопровод, канал, кабелепровод'],
+          ['engineer', 'инженер'],
+          ['exit', 'выход'],
+          ['fin', 'киль'],
+          ['flap', 'закрылок'],
+          ['flight', 'полёт, рейс'],
+          ['flight engineer', 'бортинженер'],
+          ['to fly', 'летать'],
+          ['freighter', 'грузовой самолёт'],
+          ['fuse', 'предохранитель'],
+          ['to give', 'давать'],
+          ['to get', 'доставать, получать, доставлять, приносить'],
+          ['to handle (a handle)', 'управлять (ручка, рукоятка)'],
+          ['hatch', 'люк'],
+          ['hatch cover', 'крышка люка'],
+          ['hammer', 'молоток'],
+          ['helicopter', 'вертолёт'],
+          ['hold', 'отсек'],
+          ['hose', 'шланг'],
+          ['fuel hose', 'топливный шланг'],
+          ['jack', 'домкрат'],
+          ['lid', 'крышка, колпак'],
+          ['life jacket', 'спасательный жилет'],
+          ['mechanic', 'механик'],
+          ['navigator', 'штурман'],
+          ['to open', 'открывать'],
+          ['passenger', 'пассажир'],
+          ['passenger plane', 'пассажирский самолёт'],
+          ['passenger cabin', 'пассажирский салон'],
+          ['plug', 'заглушка, пробка'],
+          ['nozzle plug', 'заглушка на сопло'],
+          ['radio-operator', 'бортрадист'],
+          ['to replace', 'заменять'],
+          ['rope', 'канат, трос'],
+          ['to send', 'посылать, отправлять'],
+          ['slide', 'жёлоб'],
+          ['tip', 'кончик'],
+          ['tube', 'трубка, шланг'],
+          ['unit', 'агрегат'],
+          ['to use', 'использовать'],
+          ['vest (амер.)', 'жилет']
+        ]
+      },
+      {
+        id: 'u2',
+        badge: 'Unit 2',
+        title: 'Заправка, обслуживание и меры',
+        words: [
+          ['adapter', 'адаптер, переходник'],
+          ['to adjust', 'регулировать'],
+          ['Adjust the latch!', 'Отрегулируйте замок!'],
+          ['braking chock', 'тормозная колодка'],
+          ['box', 'коробка, ящик'],
+          ['a bottle of nitrogen', 'баллон азота'],
+          ['a bottle of oxygen', 'баллон кислорода'],
+          ['bottle', 'бутылка, баллон'],
+          ['to be on', 'быть включённым'],
+          ['to be off', 'быть выключенным'],
+          ['to be in order', 'быть в порядке'],
+          ['to be out of order', 'быть не в порядке'],
+          ['to be over', 'закончиться'],
+          ['bucket', 'ведро'],
+          ['to charge', 'зарядить (баллон)'],
+          ['chemicals', 'химжидкость'],
+          ['to chock', 'поставить колодки, колодка'],
+          ['Chock the plane!', 'Встаньте на колодки!'],
+          ['Chocks away!', 'Колодки убраны!'],
+          ['cock', 'кран'],
+          ['to connect', 'соединять'],
+          ['connector', 'переходник, соединительное устройство'],
+          ['connecting hose', 'соединительный шланг'],
+          ['cowl', 'капот'],
+          ['to defuel', 'сливать (топливо)'],
+          ['to disconnect', 'отсоединять'],
+          ['to drain (a drain)', 'сливать (слив)'],
+          ['drain cock', 'сливной кран'],
+          ['drain plug', 'сливная пробка'],
+          ['to dust (a dust)', 'выбить пыль (пыль)'],
+          ['to dust carpets', 'чистить ковры'],
+          ['electrical pump', 'электрический насос'],
+          ['hand pump', 'ручной насос'],
+          ['hydraulic pump', 'гидравлический насос'],
+          ['Enter the chocks!', 'Встаньте на колодки!'],
+          ['grease', 'смазка'],
+          ['ground (grounding, aircraft earthing)', 'земля (заземление)'],
+          ['ground power unit', 'аэродромный источник питания'],
+          ['hydraulic', 'гидравлический'],
+          ['to inflate', 'накачивать, наполнять, надувать (газом)'],
+          ['latch', 'замок, задвижка'],
+          ['to leak (a leak)', 'утекать, утечка'],
+          ['leakage', 'утечка'],
+          ['liquid', 'жидкость'],
+          ['to lock (a lock)', 'ставить на замок, замок, запор'],
+          ['lubricating liquid', 'жидкая смазка'],
+          ['to need', 'нуждаться'],
+          ['nozzle', 'сопло, заправочный пистолет'],
+          ['nut', 'гайка'],
+          ['oil', 'масло (жидкое)'],
+          ['oil leak (leakage)', 'утечка масла'],
+          ['oxygen', 'кислород'],
+          ['oxygen leak', 'утечка кислорода'],
+          ['plug', 'пробка'],
+          ['to pump (a pump)', 'подкачать (насос)'],
+          ['to refuel', '(до)заправить топливом'],
+          ['refueling', 'дозаправка топливом'],
+          ['Refueling is over.', 'Заправка закончена.'],
+          ['Screw down the nut!', 'Заверните гайку!'],
+          ['Screw off the nut!', 'Отверните гайку!'],
+          ['to screw down', 'завернуть'],
+          ['to screw off', 'отвернуть'],
+          ['Shut the cowl!', 'Закройте капот!'],
+          ['socket', '(штепсельная) розетка'],
+          ['strut', 'стойка, нога, подпорка шасси, пилон'],
+          ['switch', 'включатель'],
+          ['to switch on', 'включать'],
+          ['to switch off', 'выключать'],
+          ['tank', 'бак'],
+          ['toilet (lavatory)', 'туалет'],
+          ['tool', 'инструмент'],
+          ['a tool kit', 'набор инструментов'],
+          ['to wash', 'мыть'],
+          ['washer', 'прокладка, шайба'],
+          ['wash basin', 'раковина'],
+          ['water', 'вода'],
+          ['waste water', 'отработанная вода'],
+          ['a gallon of petrol', 'галлон бензина'],
+          ['a gallon of gas (Am. En.)', 'галлон бензина (амер.)'],
+          ['US gallon', 'галлон США (3,79 л)'],
+          ['a gramme / gram', 'грамм'],
+          ['half a kilo', 'полкилограмма'],
+          ['imperial gallon', 'британский галлон (4,54 л)'],
+          ['a kilo (kilogram)', 'килограмм'],
+          ['a litre', 'литр'],
+          ['an ounce', 'унция (28,3 г)'],
+          ['a pint', 'пинта (0,57 л Англия / 0,47 л США)'],
+          ['a pound', 'фунт (16 унций = 453,6 г)'],
+          ['a quart', 'кварта (1,14 л = 1/4 галлона)'],
+          ['a ton', 'тонна'],
+          ['a kilometer', 'километр'],
+          ['a centimeter', 'сантиметр'],
+          ['foot', 'фут (12 дюймов = 30,5 см)'],
+          ['inch', 'дюйм (2,5 см)'],
+          ['a meter', 'метр'],
+          ['a mile (statute mile)', 'миля (1760 ярдов = 1609 м)'],
+          ['nautical mile', 'морская миля (1852 м)'],
+          ['yard', 'ярд (3 фута = 91,4 см)'],
+          ['D (defuel)', 'откачка топлива, слив'],
+          ['IG (imperial gallons)', 'британские галлоны'],
+          ['KG (kilograms)', 'килограммы'],
+          ['LB (pounds)', 'фунты'],
+          ['LT (litres)', 'литры'],
+          ['N (docket No.)', 'квитанция №'],
+          ['R (remaining quantity in tanks)', 'оставшееся количество топлива'],
+          ['S (receipt No.)', 'квитанция №, требование'],
+          ['UG (US gallons)', 'американские галлоны'],
+          ['U (uplift)', 'количество заправляемого топлива'],
+          ['fuel grade', 'тип топлива, сорт горючего'],
+          ['fuel on board', 'топливо на борту'],
+          ['oil grade', 'тип (сорт) масла'],
+          ['ramp weight', 'вес самолёта на перроне'],
+          ['specific gravity', 'удельный вес'],
+          ['specific density (fuel density)', 'удельная плотность'],
+          ['uplift density', 'удельный вес (заправляемого топлива)']
+        ]
+      },
+      {
+        id: 'u3',
+        badge: 'Unit 3',
+        title: 'Винты, вертолёты и редукторы',
+        words: [
+          ['antitorque', 'рулевой винт'],
+          ['airscrew (propeller) boss', 'втулка НВ'],
+          ['actuator', 'усилитель'],
+          ['blade', 'лопасть'],
+          ['boot', 'чехол'],
+          ['balance', 'центровка; балансировка'],
+          ['collective pitch', 'общий шаг'],
+          ['control linkage', 'проводка системы управления'],
+          ['cooling fan', 'вентилятор системы охлаждения'],
+          ['cyclic pitch', 'циклический шаг (несущего винта)'],
+          ['condition', 'состояние'],
+          ['to crack', 'трещина; дать трещину; трескаться'],
+          ['directional stability', 'продольная устойчивость'],
+          ['directional control', 'путевое управление'],
+          ['device', 'прибор, механизм, оборудование'],
+          ['to dismantle', 'демонтировать, разбирать'],
+          ['distortion', 'деформация'],
+          ['defect', 'дефект'],
+          ['engine box', 'коробка двигателя'],
+          ['enough', 'достаточный; достаточное кол-во'],
+          ['external', 'внешний'],
+          ['gear box', 'редуктор'],
+          ['ground test', 'наземное испытание'],
+          ['hydraulic booster', 'гидроусилитель'],
+          ['intermediate gear box', 'промежуточный редуктор'],
+          ['lateral control', 'поперечное управление'],
+          ['logbook', 'бортовой журнал'],
+          ['main gear box', 'главный редуктор'],
+          ['oil cooler', 'масляный радиатор'],
+          ['outrigger', 'консольная балка'],
+          ['propeller pitch', 'шаг винта'],
+          ['pusher', 'толкающий воздушный винт'],
+          ['pusher propeller', 'трансмиссия привода несущего винта / толкающий винт'],
+          ['pre-flight check', 'предполётная проверка'],
+          ['record', 'запись; карта-наряд'],
+          ['rotor head', 'втулка винта'],
+          ['rotor drive system', 'трансмиссия привода несущего винта'],
+          ['run', 'работать (о двигателе); обкатывать'],
+          ['see-saw', 'втулка НВ'],
+          ['shock absorber', 'амортизатор (шасси)'],
+          ['(aircraft) storage battery', 'бортовая аккумуляторная батарея'],
+          ['swash plate', 'автомат перекоса'],
+          ['tail gear box', 'хвостовой редуктор'],
+          ['tail boom', 'хвостовая балка'],
+          ['turboprop', 'турбовинтовой'],
+          ['transmission', 'трансмиссия'],
+          ['tractor propeller', 'тянущий винт'],
+          ['to wear (wore, worn)', 'изнашивать; износ; изнашивание'],
+          ['weight', 'вес']
+        ]
+      },
+      {
+        id: 'u4',
+        badge: 'Unit 4',
+        title: 'Техническое обслуживание и неисправности',
+        words: [
+          ['aboard', 'на борту'],
+          ['to affect', 'влиять, воздействовать'],
+          ['to aid', 'помогать; помощь, средство'],
+          ['airframe', 'планер самолёта'],
+          ['apron', 'перрон'],
+          ['to assist', 'помогать'],
+          ['to call', 'звать, вызывать, вызов'],
+          ['care', 'заботиться; забота'],
+          ['clean', 'чистить, убирать; чистый'],
+          ['compressed', 'сжатый'],
+          ['conditioning', 'кондиционирование'],
+          ['consumption', 'потребление, расход'],
+          ['copy', 'записывать; экземпляр'],
+          ['to determine', 'определить'],
+          ['determination', 'определение'],
+          ['device', 'устройство, прибор'],
+          ['duty', 'обязанность'],
+          ['each', 'каждый'],
+          ['electrical', 'электрический'],
+          ['emergency', 'аварийный'],
+          ['fault', 'неисправность'],
+          ['faulty', 'неисправный'],
+          ['to fail', 'отказывать, выходить из строя'],
+          ['failure', 'отказ, неисправность'],
+          ['to fill', 'наполнять'],
+          ['first aid kit', 'аптечка'],
+          ['fitting', 'соединение, крепление'],
+          ['fluid', 'жидкость'],
+          ['free', 'освобождать; свободный'],
+          ['full', 'полный'],
+          ['to function', 'действовать, функционировать'],
+          ['galley', 'кухня (на борту)'],
+          ['galley-pantry', 'буфет'],
+          ['gauge (gage)', 'датчик, прибор'],
+          ['to heat', 'обогревать'],
+          ['heating', 'обогрев'],
+          ['hot', 'горячий'],
+          ['to keep', 'держать'],
+          ['keep records', 'вести записи'],
+          ['ladder', 'стремянка'],
+          ['level', 'уровень'],
+          ['lights', 'освещение'],
+          ['locate', 'определить место'],
+          ['to lower (extend)', 'выпускать (шасси)'],
+          ['to lubricate', 'смазывать'],
+          ['to maintain', 'оказывать техническое обслуживание'],
+          ['maintenance', 'техническое обслуживание'],
+          ['maintenance base', '(авиационная) техническая база, АТБ'],
+          ['mechanical', 'механический'],
+          ['minor', 'незначительный'],
+          ['to observe', 'наблюдать'],
+          ['oil quantity gage', 'масломанометр'],
+          ['oil shock absorber', 'масляный амортизатор'],
+          ['to operate', 'управлять; действовать, работать'],
+          ['operation', 'действие, работа'],
+          ['other', 'другой'],
+          ['outside', 'наружный, внешний'],
+          ['overhaul', 'капремонт'],
+          ['to overheat', 'перегревать'],
+          ['overheating', 'перегрев'],
+          ['performance', 'работа, характеристика'],
+          ['platform', 'платформа, лестница'],
+          ['pre-flight', 'предполётный'],
+          ['properly', 'должным образом'],
+          ['reading', 'показание (прибора)'],
+          ['to regulate', 'регулировать'],
+          ['to refill', 'дозаправлять'],
+          ['repair', 'ремонтировать; ремонт'],
+          ['reservoir', 'резервуар, хранилище'],
+          ['to retract', 'убирать (шасси)'],
+          ['routine', 'повседневный'],
+          ['to service', 'обслуживать'],
+          ['shock strut', 'амортизационная стойка'],
+          ['system', 'система'],
+          ['take off', 'взлетать; взлёт'],
+          ['technician', 'специалист, техник'],
+          ['tension', 'напряжение, натяжение'],
+          ['tyre (tire)', 'шина, покрышка'],
+          ['to watch', 'следить, наблюдать'],
+          ['wiring', 'электропроводка'],
+          ['What kind of hose is it?', 'Какой это шланг?'],
+          ['What type of aircraft is it?', 'Какой это тип самолёта?']
+        ]
+      },
+      {
+        id: 'u5',
+        badge: 'Unit 5',
+        title: 'Аэропорт, пожарная безопасность и инструменты',
+        words: [
+          ['airport', 'аэропорт'],
+          ['to arrive', 'прибывать'],
+          ['arrival', 'прибытие'],
+          ['auxiliary power unit (APU)', 'вспомогательная силовая установка (ВСУ)'],
+          ['away', 'прочь'],
+          ['burst', 'лопнуть; взрыв'],
+          ['a burst tyre (a flat tire)', 'лопнувшая шина'],
+          ['to be on fire', 'гореть'],
+          ['to burn off (out) fuel', 'вырабатывать топливо'],
+          ['charwoman', 'уборщица'],
+          ['to climb', 'подниматься'],
+          ['to depart', 'отправляться'],
+          ['departure', 'отправление'],
+          ['engine power', 'мощность двигателя'],
+          ['to extinguish', 'тушить, гасить'],
+          ['extinguisher', 'огнетушитель'],
+          ['fire', 'огонь, пожар'],
+          ['fire extinguisher', 'огнетушитель'],
+          ['forward', 'передний'],
+          ['from', 'от, из'],
+          ['hangar', 'ангар'],
+          ['here', 'здесь'],
+          ['high', 'высокий'],
+          ['into', 'в, на (внутри)'],
+          ['light', 'свет, освещение'],
+          ['lighting', 'освещение'],
+          ['less', 'меньше'],
+          ['not less', 'не менее'],
+          ['locking wire', 'контровочная проволока'],
+          ['to look', 'смотреть'],
+          ['to make a flight', 'выполнять полёт'],
+          ['now', 'сейчас, теперь'],
+          ['normal', 'нормальный'],
+          ['to push', 'толкать, передвигать'],
+          ['rear', 'задний'],
+          ['to remember', 'помнить'],
+          ['(fuel) pressure', 'давление (топлива)'],
+          ['to taxi', 'рулить'],
+          ['ramp', 'грузовая стоянка'],
+          ['spare', 'запасной'],
+          ['spares (spare part)', 'запчасти'],
+          ['stepladder', 'стремянка'],
+          ['screwdriver', 'отвёртка'],
+          ['spanner (wrench)', 'гаечный ключ'],
+          ['to tow', 'буксировать'],
+          ['representative', 'представитель'],
+          ['relief valve', 'клапан сброса давления'],
+          ['valve', 'клапан'],
+          ['wire cutters', 'кусачки'],
+          ['to work', 'работать']
+        ]
+      },
+      {
+        id: 'u6',
+        badge: 'Unit 6',
+        title: 'Трапы, двигатели и наземное обслуживание',
+        words: [
+          ['air conditioner', 'кондиционер'],
+          ['ampere', 'ампер'],
+          ['to carry', 'находиться на борту; перевозить'],
+          ['cost', 'стоить; стоимость'],
+          ['catering', 'бортпитание'],
+          ['certificate', 'сертификат'],
+          ['to climb', 'набирать высоту'],
+          ['to come', 'подходить'],
+          ['cover', 'покрышка, покрывать'],
+          ['cowling', 'капот двигателя'],
+          ['crack', 'трескаться; трещина'],
+          ['cruising speed', 'крейсерская скорость'],
+          ['damage', 'повреждать; повреждение'],
+          ['(delivery) receipt', 'квитанция, требование'],
+          ['DC (direct current)', 'постоянный ток'],
+          ['to descend', 'снижаться'],
+          ['to disembark', 'высаживать (пассажиров), выгружать'],
+          ['diagnostic', 'диагностический'],
+          ['dollar', 'доллар'],
+          ['duct', 'трубопровод, канал'],
+          ['electrician', 'электротехник'],
+          ['to embark', 'произвести посадку (пассажиров), загружать'],
+          ['extra', 'дополнительный'],
+          ['gallon', 'галлон (амер. 3,78 л; англ. 4,54 л)'],
+          ['gasoline grade', 'сорт горючего'],
+          ['generator', 'генератор, источник энергии'],
+          ['Germany', 'Германия'],
+          ['grade (of fuel)', 'тип (топлива)'],
+          ['ground running', 'наземная «гонка» (двигателя)'],
+          ['half', 'половина'],
+          ['hour', 'час'],
+          ['hot', 'горячий'],
+          ['if', 'если'],
+          ['instead of', 'вместо'],
+          ['jet', 'реактивный'],
+          ['job', 'работа'],
+          ['to know', 'знать'],
+          ['to load', 'загружать; груз'],
+          ['maximum', 'максимальный'],
+          ['mile', 'миля'],
+          ['million', 'миллион'],
+          ['necessary', 'необходимый'],
+          ['oil grade', 'тип масла'],
+          ['to order', 'приказывать'],
+          ['to operate', 'работать'],
+          ['to overheat', 'перегревать(ся)'],
+          ['from overwing', 'с крыла, через крыло'],
+          ['passenger steps', 'трап'],
+          ['passport', 'паспорт'],
+          ['per', 'за, по, в, на'],
+          ['pipe', 'труба, трубопровод'],
+          ['pliers', 'пассатижи'],
+          ['pneumatic', 'воздушный, пневматический'],
+          ['pound', 'фунт (453,6 г)'],
+          ['pressure gauge', 'манометр'],
+          ['to provide', 'обеспечивать'],
+          ['quickly', 'быстро'],
+          ['range', 'дальность'],
+          ['to shut down', 'выключать, останавливать'],
+          ['space', 'пространство, место'],
+          ['specialist', 'специалист'],
+          ['integral stairs', 'встроенная лестница, трап'],
+          ['mobile stairs', 'передвижной трап'],
+          ['to remain', 'оставаться'],
+          ['retractable stairway', 'убирающийся трап'],
+          ['tow', 'буксир; буксировать'],
+          ['seal', 'заглушка; плотно закрывать'],
+          ['service units', 'средства; удобства'],
+          ['set', 'устанавливать; установка, агрегат'],
+          ['to show', 'показывать, предъявлять'],
+          ['soldering iron', 'паяльник'],
+          ['stairs', 'трап'],
+          ['supervisor', 'заправщик; (руководитель полётов)'],
+          ['towable passenger steps', 'буксируемый пассажирский трап'],
+          ['towing', 'буксировка'],
+          ['to trouble', 'беспокоить; неисправность'],
+          ['turbofan', 'турбовентиляторный; турбореактивный (двигатель)'],
+          ['from underneath', 'снизу'],
+          ['to unload', 'разгружать'],
+          ['to wait (for)', 'ждать'],
+          ['weight', 'вес'],
+          ['while', 'пока, в то время как']
+        ]
+      },
+      {
+        id: 'u7',
+        badge: 'Unit 7',
+        title: 'Противообледенение и уборка ВС',
+        words: [
+          ['activity', 'деятельность, работа'],
+          ['to arrange (for)', 'принимать меры, подготавливать'],
+          ['control surface locks', 'стопор рулей'],
+          ['defueling', 'откачка, слив топлива'],
+          ['de-icing', 'удаление льда; противообледенительная защита'],
+          ['to deodorize', 'дезодорировать'],
+          ['to disinfect', 'дезинфицировать'],
+          ['drinking water', 'питьевая вода'],
+          ['engine cover', 'чехол двигателя'],
+          ['exterior', 'внешний, наружный'],
+          ['fire-fighting', 'пожаротушение'],
+          ['fluid', 'жидкость'],
+          ['to flush', 'промывать'],
+          ['fueling', 'заправка горючим (топливом)'],
+          ['heating', 'нагрев, подогрев'],
+          ['ice', 'лёд'],
+          ['in-flight', 'полётный'],
+          ['interior', 'внутренний'],
+          ['move', 'двигаться, движение'],
+          ['to perform', 'выполнять, совершать'],
+          ['pitot cover', 'чехол приёмника воздушного давления'],
+          ['potable water', 'питьевая вода'],
+          ['post-flight', 'послеполётный'],
+          ['to position', 'ставить, помещать'],
+          ['preparation', 'подготовка'],
+          ['protective equipment', 'защитное оборудование'],
+          ['push-back', 'буксировка хвостом вперёд'],
+          ['removal', 'удаление, уборка, устранение'],
+          ['replenish', 'снова наполнять, пополнять'],
+          ['replenishment', 'дозаправка'],
+          ['to service', 'обслуживать'],
+          ['snow', 'снег'],
+          ['supply', 'снабжение'],
+          ['tailstand', 'хвостовая платформа, подставка'],
+          ['tether', '(привязывать) ограничивать, ставить предел'],
+          ['to tidy', 'убирать, приводить в порядок'],
+          ['towbar', 'буксировочное водило'],
+          ['to wipe', 'протирать, вытирать'],
+          ['without', 'без']
+        ]
+      },
+      {
+        id: 'u8',
+        badge: 'Unit 8',
+        title: 'Ремонт, инспекции и бортжурнал',
+        words: [
+          ['accurately', 'точно'],
+          ['adjustment', 'настройка, корректировка'],
+          ['airframe', 'планер самолёта'],
+          ['also', 'также'],
+          ['bearing', 'подшипник'],
+          ['to bring (brought)', 'доставлять, ставить'],
+          ['condition', 'состояние'],
+          ['to correct', 'корректировать, регулировать'],
+          ['crack', 'трещина; трескаться'],
+          ['defect', 'неисправность'],
+          ['to dismantle', 'разбирать на части'],
+          ['emergency', 'аварийный'],
+          ['engineering facilities', 'инженерно-технические сооружения и службы, средства'],
+          ['to enter', 'вписывать, вносить, записывать'],
+          ['expert', 'эксперт, специалист, знаток'],
+          ['grease', 'смазка'],
+          ['handbook', 'справочник, руководство'],
+          ['irregularity', 'нарушение'],
+          ['to keep', 'поддерживать'],
+          ['licence', 'разрешение, права, лицензия'],
+          ['log', 'бортовой журнал'],
+          ['lubricant', 'смазка'],
+          ['to maintain', 'сохранять; проводить техническое обслуживание'],
+          ['maintenance', 'техобслуживание (и ремонт); содержание в исправности'],
+          ['major repair', 'капитальный (крупный) ремонт'],
+          ['manual', 'руководство'],
+          ['to observe', 'замечать'],
+          ['operate', 'работать, действовать'],
+          ['operating', 'рабочий, действующий'],
+          ['other', 'другой'],
+          ['overhaul', 'капитальный ремонт'],
+          ['piece', 'часть, деталь'],
+          ['to perform', 'выполнять, исполнять'],
+          ['performance', 'исполнение, выполнение'],
+          ['preventive', 'профилактический'],
+          ['quickly', 'быстро'],
+          ['to rectify', 'исправлять (недостатки), устранять'],
+          ['remark', 'замечание'],
+          ['to require', 'требовать'],
+          ['required', 'необходимый'],
+          ['to reveal', 'обнаруживать'],
+          ['responsible', 'ответственный'],
+          ['routine', 'текущий, плановый'],
+          ['to sign', 'подписывать(ся)'],
+          ['search', 'производить поиск; искать, обыскивать'],
+          ['shop', 'мастерская, станция'],
+          ['to specialize', 'специализироваться'],
+          ['to take apart', 'разбирать на части'],
+          ['test', 'испытательный; испытание; испытывать']
+        ]
+      },
+      {
+        id: 'u9',
+        badge: 'Unit 9',
+        title: 'Буксировка и спецтранспорт',
+        words: [
+          ['aft', 'задний, хвостовой, в хвостовой части'],
+          ['airwaybill', 'накладная'],
+          ['charge', 'цена, расходы'],
+          ['container', 'бак, резервуар'],
+          ['to connect', 'связывать'],
+          ['disbursement', 'оплата'],
+          ['de-icer', 'противообледенитель'],
+          ['to file', 'представлять, регистрировать'],
+          ['to forward', 'отправлять, пересылать'],
+          ['forward', 'передний'],
+          ['fuel tanker', 'топливозаправщик'],
+          ['irregularity', 'нарушение нормы'],
+          ['location', 'расположение, размещение'],
+          ['point', 'точка'],
+          ['power push', 'тягач, буксировщик'],
+          ['to prepare', 'подготовить'],
+          ['to receive', 'получать'],
+          ['to refill', 'дозаправка; дозаправлять'],
+          ['tow', 'буксир; буксировать'],
+          ['tow bar', 'буксировочное водило'],
+          ['tractor (aircraft tow tractor)', 'тягач, буксировщик'],
+          ['truck', 'тележка, грузовой автомобиль'],
+          ['tug (tugtractor)', 'тягач, буксировщик'],
+          ['vehicle', 'перевозочное средство']
+        ]
+      },
+      {
+        id: 'u10',
+        badge: 'Unit 10',
+        title: 'Цех, инструменты и промывка',
+        words: [
+          ['basic', 'основной'],
+          ['to boil', 'кипятить'],
+          ['cleaning solution', 'промывочная жидкость'],
+          ['cutting tools', 'резцы'],
+          ['department', 'цех, отдел'],
+          ['to dismount', 'снимать, разбирать, демонтировать'],
+          ['to flux', 'обрабатывать флюсом'],
+          ['ground running', 'гонка двигателя на земле, работа двигателя на земле'],
+          ['hacksaw', 'ножовка'],
+          ['hammer', 'молоток'],
+          ['kerosene', 'керосин'],
+          ['lock and key', 'замок и ключ'],
+          ['pliers', 'плоскогубцы'],
+          ['run', 'работать; работа, гонка (двигателей)'],
+          ['solution', 'раствор'],
+          ['steel', 'сталь; стальной'],
+          ['screw-drivers', 'отвёртки'],
+          ['selection of files', 'набор напильников'],
+          ['set of drills', 'набор дрелей'],
+          ['set of punches', 'набор пробойников'],
+          ['set of chisels', 'набор стамесок'],
+          ['snips', 'ножницы (для металла, проволоки)'],
+          ['set of spanners', 'набор гаечных ключей'],
+          ['set of wrenches', 'набор гаечных ключей'],
+          ['to wear (wore, worn)', 'изнашивать(ся)'],
+          ['to wipe', 'очищать, стирать'],
+          ['worn', 'изношенный']
+        ]
+      },
+      {
+        id: 'u11',
+        badge: 'Unit 11',
+        title: 'Электрика, системы и безопасность',
+        words: [
+          ['AC circuit', 'переменный ток'],
+          ['DC circuit', 'постоянный ток'],
+          ['actuator', 'привод, силовой цилиндр'],
+          ['aid', 'средство, устройство, аппарат'],
+          ['alarm system', 'система аварийного оповещения'],
+          ['alternator', 'генератор переменного тока'],
+          ['bow', 'изгиб'],
+          ['bearer', 'опора, стойка'],
+          ['booster', 'усилитель, привод'],
+          ['booster pump', 'насос подкачки'],
+          ['buckling', 'прогибание, выпучивание'],
+          ['busbar', 'основная (силовая) электрошина'],
+          ['cause', 'причина'],
+          ['circuit breaker', 'автомат защиты сети'],
+          ['converter', 'преобразователь, демодулятор'],
+          ['corrosion', 'коррозия'],
+          ['defueling', 'слив топлива'],
+          ['to detect', 'обнаруживать'],
+          ['dinghy', 'надувная спасательная лодка'],
+          ['drive', 'привод'],
+          ['to discover', 'обнаруживать'],
+          ['emptying', 'слив (топлива)'],
+          ['error', 'ошибка, погрешность, отклонение'],
+          ['explosion', 'взрыв'],
+          ['failure', 'отказ, неисправность'],
+          ['finding', 'определение, нахождение'],
+          ['fire control system', 'противопожарная система'],
+          ['fire warning', 'сигнализация о пожаре'],
+          ['fire detection system', 'система пожарной сигнализации'],
+          ['fuel flow', 'расход горючего'],
+          ['fuel flow meter', 'расходомер топлива'],
+          ['fuel content', 'запас (количество) топлива'],
+          ['fuel contents gauge', 'топливомер'],
+          ['gill', 'жалюзи, створка'],
+          ['harness', 'ремень (безопасности)'],
+          ['ice detector', 'сигнализатор обледенения'],
+          ['ice protection system', 'противообледенительная система'],
+          ['ignition', 'зажигание, воспламенение'],
+          ['to include', 'включать'],
+          ['instability', 'неустойчивость'],
+          ['instrumentation', 'приборы, оборудование'],
+          ['internal', 'внутренний'],
+          ['inverter', 'преобразователь'],
+          ['to investigate', 'исследовать, изучать'],
+          ['jet pipe', 'выхлопная труба, реактивное сопло'],
+          ['leak rate', 'интенсивность утечки'],
+          ['petrol', 'бензин, топливо'],
+          ['power supply', 'источник электропитания (энергопитания)'],
+          ['precaution', 'предосторожность'],
+          ['pressurization', 'наддув, нагнетание'],
+          ['rectifier', 'выпрямитель'],
+          ['r.p.m. (revolutions per minute)', 'обороты, число оборотов'],
+          ['readings', 'показания'],
+          ['to renew', 'заменять'],
+          ['replacement', 'замена'],
+          ['retraction', 'уборка (шасси)'],
+          ['to recharge', 'перезаряжать'],
+          ['rivet', 'заклёпка'],
+          ['safety equipment', 'аварийно-спасательное оборудование'],
+          ['supply', 'снабжение; снабжать'],
+          ['to supercharge', 'нагнетать (воздух, смесь), подавать (воздух)'],
+          ['supercharging', 'наддув, создание наддува'],
+          ['survival equipment', 'средства спасения'],
+          ['throttle control', 'управление газом (двигателя)'],
+          ['tolerable limit', 'допустимый предел']
+        ]
+      },
+      {
+        id: 'u12',
+        badge: 'Unit 12',
+        title: 'Документация, конструкция ВС и шасси',
+        words: [
+          ['aircraft type', 'тип ВС'],
+          ['(aircraft) Reg. №', 'регистрационный №'],
+          ['airport fees', 'сбор за обслуживание'],
+          ['amount', 'количество, сумма'],
+          ['aviation gasoline', 'авиабензин; газолин'],
+          ['aviation invoice', 'накладная'],
+          ['aviation turbine fuel', 'авиационное реактивное топливо'],
+          ['batch №', 'серия; партия №'],
+          ['on behalf of', 'от имени (кого)'],
+          ['cash', 'наличный расчёт'],
+          ['country of registration', 'страна регистрации'],
+          ['code', 'код, шифр'],
+          ['credit', 'кредит; сумма'],
+          ['customer №', 'заказчик №'],
+          ['density', 'плотность'],
+          ['destination', 'аэродром назначения'],
+          ['dispenser', 'заправочная колонка'],
+          ['flight №', 'номер рейса'],
+          ['fuel dispenser', 'топливозаправщик'],
+          ['fuel totalizer', 'сумматор; суммирующий расходомер горючего'],
+          ['grade', 'сорт'],
+          ['hose reel', 'рукавная катушка'],
+          ['inspection mark', 'отметка о проверке'],
+          ['inspector\'s mark', 'отметка проверяющего'],
+          ['issued by', 'выдано (кем)'],
+          ['litres delivered', 'доставлено (в литрах)'],
+          ['meter reading', 'показание прибора'],
+          ['product', 'продукт'],
+          ['quality', 'качество'],
+          ['quantity', 'количество'],
+          ['quality control procedure', 'процедура проверки качества'],
+          ['release certificate', 'документ о техобслуживании'],
+          ['signed by', 'подписано (кем)'],
+          ['signature', 'подпись'],
+          ['specification №', 'требование №; спецификация'],
+          ['terms', 'условия (оплаты)'],
+          ['test certificate №', 'свидетельство № (о проверке)'],
+          ['time of delivery', 'время доставки'],
+          ['totals', 'сумматор'],
+          ['totalizer reading', 'показания прибора суммарного запаса'],
+          ['water filter separator', 'водоотделитель (топл. системы)'],
+          ['fuselage (empennage)', 'фюзеляж'],
+          ['center wing', 'центроплан'],
+          ['landing gear (undercarriage)', 'шасси'],
+          ['outer wing', 'отъёмная часть крыла'],
+          ['port wing', 'левая плоскость'],
+          ['power plant (power unit)', 'силовая установка'],
+          ['starboard wing', 'правая плоскость'],
+          ['wing', 'крыло'],
+          ['wing span', 'размах крыла'],
+          ['wing tip', 'законцовка'],
+          ['baggage cabin (baggage compartment)', 'багажное отделение'],
+          ['cargo hold (cargo cabin)', 'грузовой отсек'],
+          ['cockpit (crew cabin, flight-deck, pilot\'s cabin)', 'пилотская кабина'],
+          ['forward', 'передний'],
+          ['main', 'основной'],
+          ['nose', 'носовая часть фюзеляжа'],
+          ['passenger cabin (passenger compartment)', 'пассажирский салон'],
+          ['rear', 'задний'],
+          ['tail (tail-end of the fuselage, aft)', 'хвостовая часть фюзеляжа'],
+          ['aileron', 'элерон'],
+          ['controls', 'система управления'],
+          ['control column', 'ручка управления'],
+          ['elevator', 'руль высоты'],
+          ['fin', 'киль, стабилизатор'],
+          ['flaps', 'щитки, закрылки'],
+          ['inboard flap', 'внутренний закрылок'],
+          ['outboard flaps', 'закрылки консольной части (крыла)'],
+          ['rudder', 'руль направления'],
+          ['rudder brake pedals', 'педали управления рулём направления'],
+          ['spoiler', 'интерцептор'],
+          ['stabilizer (tail plane)', 'стабилизатор'],
+          ['tab (trimmer)', 'триммер; щиток'],
+          ['tail unit (empennage)', 'хвостовое оперение'],
+          ['wing flaps system', 'система закрылков'],
+          ['accumulator', 'аккумулятор'],
+          ['cowl (cowling)', 'капот, обтекатель'],
+          ['engine', 'двигатель'],
+          ['engine power', 'мощность двигателя'],
+          ['engine mount', 'моторама'],
+          ['engine nacelle', 'гондола двигателя'],
+          ['jet', 'реактивный'],
+          ['hydraulic accumulator', 'гидравлический аккумулятор'],
+          ['oil cooler', 'маслорадиатор'],
+          ['power unit (power plant)', 'силовая установка'],
+          ['RPM (revolutions per minute)', 'число оборотов (двигателя)'],
+          ['turboprop', 'турбовинтовой (двигатель)'],
+          ['turbojet', 'турбореактивный (двигатель)'],
+          ['turbofan', 'турбовентиляторный, турбореактивный'],
+          ['actuating cylinder', 'цилиндр уборки-выпуска'],
+          ['bracing', 'крепление'],
+          ['brakes (mechanical, pneumatic, hydraulic)', 'тормоза'],
+          ['bogie beam', 'тележка (шасси)'],
+          ['center section front spar', 'передний лонжерон центроплана'],
+          ['down-lock', 'замок выпущенного положения'],
+          ['fire extinguisher', 'огнетушитель'],
+          ['filler hatch', 'люк под заправочную горловину'],
+          ['frame', 'шпангоут'],
+          ['frame transverse beam', 'поперечная балка шпангоута'],
+          ['front spar', 'передний лонжерон'],
+          ['fuel quantity transmitter hatch', 'люк для крепления датчика'],
+          ['inflatable escape slide', 'надувной спасательный трап'],
+          ['landing gear retraction mechanism', 'механизация уборки шасси'],
+          ['lever', 'рычаг'],
+          ['life ropes', 'спасательные канаты'],
+          ['life jackets', 'спасательные жилеты'],
+          ['main gear', 'главное шасси'],
+          ['mechanical position indicator', 'механический указатель положения шасси'],
+          ['nose gear', 'носовое шасси'],
+          ['nose landing gear', 'передняя опора шасси'],
+          ['raft storage area', 'место для плотов'],
+          ['rear spar', 'задний лонжерон'],
+          ['retract (gear)', 'убирать (шасси)'],
+          ['retracting mechanism', 'механизация уборки/выпуска шасси'],
+          ['rib', 'нервюра'],
+          ['rod', 'тяга'],
+          ['shock absorber (strut)', 'амортизатор'],
+          ['shock strut', 'амортизатор'],
+          ['skid detector', 'датчик автомата торможения'],
+          ['spring', 'пружина'],
+          ['steering cylinders', 'цилиндры управления поворотом (колёс)'],
+          ['stringer', 'стрингер топливомера'],
+          ['tube (inner tube)', 'камера (пневматика)'],
+          ['tyre (tire) (cover)', 'покрышка, шина'],
+          ['wheel', 'колесо'],
+          ['wheel well', 'ниша колеса (шасси)'],
+          ['wing center section beam', 'балка центроплана крыла'],
+          ['uplock', 'замок убранного положения'],
+          ['upper center section panel', 'верхняя панель центроплана'],
+          ['upper splice strip', 'верхняя стыковая лента'],
+          ['bolt', 'болт'],
+          ['cutting tools', 'резцы'],
+          ['hacksaw', 'ножовка'],
+          ['hammer', 'молоток'],
+          ['lock and key', 'замок и ключ'],
+          ['nut', 'гайка'],
+          ['pliers (dikes)', 'щипцы, клещи, плоскогубцы'],
+          ['screw-driver', 'отвёртка'],
+          ['selection of files', 'набор напильников'],
+          ['set of drills', 'набор дрелей'],
+          ['set of punches', 'набор пробойников (пуансонов)'],
+          ['a set of chisels', 'набор стамесок (резцов)'],
+          ['snips', 'ножницы (для металла, проволоки)'],
+          ['set of spanners', 'набор гаечных ключей'],
+          ['set of wrenches', 'набор ключей'],
+          ['soldering iron', 'паяльник'],
+          ['wire-cutters', 'кусачки']
+        ]
+      },
+      {
+        id: 'r1',
+        badge: 'Reader 1',
+        title: 'Text 1 — DHC-6 Twin Otter',
+        words: [
+          ['fatality', 'гибель, смертный случай'],
+          ['occupants', 'люди, находящиеся на борту (экипаж или пассажиры)'],
+          ['aircraft substantial damage', 'значительное повреждение воздушного судна'],
+          ['runway incursion', 'несанкционированное занятие ВПП'],
+          ['touchdown', 'посадка самолёта; приземление (момент касания ВПП)'],
+          ['to veer', 'изменить направление, повернуть'],
+          ['to impact', 'столкнуться'],
+          ['to twist', 'искривлять, искажать'],
+          ['to disengage', 'выключить(ся)'],
+          ['precipitation', 'атмосферные осадки'],
+          ['to deflect', 'отклониться от курса'],
+          ['inadequate', 'неудовлетворительный, неполноценный'],
+          ['unforeseen', 'непредвиденный']
+        ]
+      },
+      {
+        id: 'r2',
+        badge: 'Reader 2',
+        title: 'Text 2 — CRJ-900ER, Kastrup',
+        words: [
+          ['x-ray', 'рентгеновский'],
+          ['hitch', 'сцепка'],
+          ['hitch pin', 'палец сцепки'],
+          ['availability', 'работоспособность, исправность'],
+          ['locking ring', 'стопорное кольцо'],
+          ['similar', 'похожий, схожий'],
+          ['intended', 'предназначенный'],
+          ['properly', 'должным образом, правильно'],
+          ['defective', 'имеющий недостатки, погрешности'],
+          ['lack of', 'нехватка, недостаток чего-либо'],
+          ['safety wire', 'страховка, предохранительная проволока'],
+          ['bump', 'неровность, бугор'],
+          ['rear-view mirror', 'зеркало заднего вида'],
+          ['bang', 'удар'],
+          ['non-compliance', 'невыполнение'],
+          ['detachment', 'отцепление, разъединение']
+        ]
+      },
+      {
+        id: 'r3',
+        badge: 'Reader 3',
+        title: 'Text 3 — Airbus A320, Abu Dhabi',
+        words: [
+          ['total of', 'всего, общее число'],
+          ['to comprise', 'включать в себя, состоять'],
+          ['approximately', 'примерно, приблизительно'],
+          ['stand', 'стоянка'],
+          ['chock', 'колодка'],
+          ['to shut down', 'отключать'],
+          ['item', 'объект, предмет'],
+          ['to position', 'устанавливать, размещать'],
+          ['disembarkation', 'высадка (пассажиров в конечном пункте)'],
+          ['unloading', 'разгрузка'],
+          ['to strike (struck, struck/stricken)', 'бить, ударять'],
+          ['to cause', 'быть причиной'],
+          ['external', 'внешний'],
+          ['violently', 'резко, сильно'],
+          ['lateral', 'поперечный'],
+          ['to sustain injury', 'получить увечье, пострадать'],
+          ['temporarily', 'временно'],
+          ['to deem', 'полагать, считать'],
+          ['deficiency', 'отсутствие, нехватка'],
+          ['apparently', 'очевидно, несомненно, видимо'],
+          ['to lay down', 'устанавливать, формулировать'],
+          ['to lack', 'не хватать, не доставать'],
+          ['required', 'необходимый, требуемый'],
+          ['recency', 'новизна'],
+          ['confidence', 'уверенность'],
+          ['to marshal', 'руководить'],
+          ['effort', 'усилие'],
+          ['accidentally', 'случайно']
+        ]
+      }
+    ];
+
+    // Flatten all words with deterministic unique IDs
+    const ALL_WORDS = [];
+    const UNITS_MAP = {};
+    UNITS_DATA.forEach(unit => {
+      const enriched = unit.words.map((pair, idx) => ({
+        id: `${unit.id}_${idx}`,
+        unitId: unit.id,
+        unitBadge: unit.badge,
+        en: pair[0],
+        ru: pair[1]
+      }));
+      unit.items = enriched;
+      UNITS_MAP[unit.id] = unit;
+      ALL_WORDS.push(...enriched);
+    });
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (localStorage)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      learned: 'aerovocab_learned_v1',
+      starred: 'aerovocab_starred_v1',
+      theme: 'aerovocab_theme_v1'
+    };
+
+    function loadSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify([...setObj]));
+      } catch (e) {
+        console.warn('Storage error:', e);
+      }
+    }
+
+    const state = {
+      learned: loadSet(STORAGE_KEYS.learned),
+      starred: loadSet(STORAGE_KEYS.starred),
+      view: 'home', // 'home' | 'study'
+      activeUnitId: null, // unit.id or 'starred'
+      mode: 'flashcards', // 'flashcards' | 'quiz' | 'write' | 'list'
+      direction: 'en-ru', // 'en-ru' | 'ru-en'
+      globalSearch: '',
+      listSearch: '',
+      // Flashcards state
+      fcDeck: [],
+      fcIndex: 0,
+      fcFlipped: false,
+      fcShuffled: false,
+      // Quiz state
+      quizQueue: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizStreak: 0,
+      quizMistakes: [],
+      quizAnswered: false,
+      quizOptions: [],
+      quizSelectedIdx: null,
+      // Write state
+      writeQueue: [],
+      writeIndex: 0,
+      writeScore: 0,
+      writeHintLevel: 0,
+      writeStatus: null, // null | 'correct' | 'wrong' | 'revealed'
+      writeLastInput: ''
+    };
+
+    // =========================================================================
+    // 3. UTILITIES: THEME, AUDIO, TOAST, MODAL, MATCHING
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    let modalCallback = null;
+    function openConfirmModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalConfirm').textContent = confirmLabel;
+      modalCallback = onConfirm;
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    document.getElementById('modalCancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeConfirmModal();
+    });
+    document.getElementById('modalConfirm').addEventListener('click', () => {
+      if (modalCallback) modalCallback();
+      closeConfirmModal();
+    });
+
+    function speakEnglish(text, e) {
+      if (e) e.stopPropagation();
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается в этом браузере');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // Clean parenthetical Russian notes like "(амер.)"
+        const cleanText = text.replace(/\(амер\.\)/gi, '').replace(/№/g, 'number').trim();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === 'en-US' || v.lang === 'en-GB' || v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        console.warn('Speech error:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeForCompare(str) {
+      return str
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .replace(/^(to|a|an)\s+/i, '')
+        .replace(/[!?.,«»"'№]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkWriteAnswer(userInput, targetText) {
+      const cleanUser = normalizeForCompare(userInput);
+      if (!cleanUser) return false;
+      // Full match
+      if (cleanUser === normalizeForCompare(targetText)) return true;
+      // Match without parentheticals
+      const withoutParens = targetText.replace(/\([^)]*\)/g, '');
+      if (cleanUser === normalizeForCompare(withoutParens)) return true;
+      // Split by comma, semicolon, or slash
+      const parts = [
+        ...targetText.split(/[,;/]/),
+        ...withoutParens.split(/[,;/]/)
+      ].map(normalizeForCompare).filter(Boolean);
+      return parts.includes(cleanUser);
+    }
+
+    function updateGlobalStats() {
+      const el = document.getElementById('globalLearnedText');
+      if (el) {
+        el.textContent = `${state.learned.size} / ${ALL_WORDS.length} изучено`;
+      }
+    }
+
+    function toggleStar(wordId, e) {
+      if (e) e.stopPropagation();
+      if (state.starred.has(wordId)) {
+        state.starred.delete(wordId);
+        showToast('Убрано из избранного');
+      } else {
+        state.starred.add(wordId);
+        showToast('Добавлено в избранное ★');
+      }
+      saveSet(STORAGE_KEYS.starred, state.starred);
+      render();
+    }
+
+    function toggleLearned(wordId, forceVal, e) {
+      if (e) e.stopPropagation();
+      const shouldLearn = typeof forceVal === 'boolean' ? forceVal : !state.learned.has(wordId);
+      if (shouldLearn) state.learned.add(wordId);
+      else state.learned.delete(wordId);
+      saveSet(STORAGE_KEYS.learned, state.learned);
+      updateGlobalStats();
+    }
+
+    function getActiveUnitMeta() {
+      if (state.activeUnitId === 'starred') {
+        const items = ALL_WORDS.filter(w => state.starred.has(w.id));
+        return {
+          id: 'starred',
+          badge: 'Избранное',
+          title: 'Сложные слова',
+          items
+        };
+      }
+      return UNITS_MAP[state.activeUnitId];
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & MODE INITIALIZATION
+    // =========================================================================
+    function goHome() {
+      state.view = 'home';
+      state.activeUnitId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('brandBtn').addEventListener('click', goHome);
+
+    function openUnit(unitId, initialMode = 'flashcards') {
+      state.activeUnitId = unitId;
+      state.view = 'study';
+      state.mode = initialMode;
+      state.listSearch = '';
+      initFlashcards(false);
+      initQuiz();
+      initWrite();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      if (newMode === 'quiz' && state.quizQueue.length === 0) initQuiz();
+      if (newMode === 'write' && state.writeQueue.length === 0) initWrite();
+      render();
+    }
+
+    function toggleDirection() {
+      state.direction = state.direction === 'en-ru' ? 'ru-en' : 'en-ru';
+      state.fcFlipped = false;
+      if (state.mode === 'quiz') initQuiz();
+      if (state.mode === 'write') initWrite();
+      render();
+    }
+
+    function initFlashcards(shuffle) {
+      const unit = getActiveUnitMeta();
+      state.fcShuffled = shuffle;
+      state.fcDeck = shuffle ? shuffleArray(unit.items) : [...unit.items];
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+    }
+
+    function initQuiz(customItems = null) {
+      const unit = getActiveUnitMeta();
+      const source = customItems || unit.items;
+      state.quizQueue = shuffleArray(source);
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizStreak = 0;
+      state.quizMistakes = [];
+      prepareQuizQuestion();
+    }
+
+    function prepareQuizQuestion() {
+      state.quizAnswered = false;
+      state.quizSelectedIdx = null;
+      if (state.quizIndex >= state.quizQueue.length) {
+        state.quizOptions = [];
+        return;
+      }
+      const current = state.quizQueue[state.quizIndex];
+      const unit = getActiveUnitMeta();
+      const pool = unit.items.length >= 4 ? unit.items : ALL_WORDS;
+      const distractors = shuffleArray(pool.filter(w => w.id !== current.id && w.ru !== current.ru && w.en !== current.en)).slice(0, 3);
+      state.quizOptions = shuffleArray([current, ...distractors]);
+    }
+
+    function initWrite(customItems = null) {
+      const unit = getActiveUnitMeta();
+      const source = customItems || unit.items;
+      state.writeQueue = shuffleArray(source);
+      state.writeIndex = 0;
+      state.writeScore = 0;
+      state.writeHintLevel = 0;
+      state.writeStatus = null;
+      state.writeLastInput = '';
+    }
+
+    // =========================================================================
+    // 5. RENDERING VIEWS
+    // =========================================================================
+    function render() {
+      updateGlobalStats();
+      const main = document.getElementById('appMain');
+      if (state.view === 'home') {
+        renderHome(main);
+      } else {
+        renderStudy(main);
+      }
+    }
+
+    function renderHome(container) {
+      const starredCount = state.starred.size;
+      const totalLearned = state.learned.size;
+      const totalWords = ALL_WORDS.length;
+      const totalPct = totalWords ? Math.round((totalLearned / totalWords) * 100) : 0;
+
+      // Global Search Results
+      let searchHtml = '';
+      const q = state.globalSearch.trim().toLowerCase();
+      if (q.length >= 2) {
+        const matches = ALL_WORDS.filter(w =>
+          w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q)
+        ).slice(0, 40);
+
+        searchHtml = `
+          <div class="mb-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Найдено слов: ${matches.length}${matches.length === 40 ? '+' : ''}</h2>
+              <button onclick="clearGlobalSearch()" class="text-xs font-semibold text-sky-500 hover:text-sky-400">Очистить</button>
+            </div>
+            ${matches.length === 0 ? `<p class="text-sm text-slate-500 py-4 text-center">Ничего не найдено по запросу «${escapeHtml(state.globalSearch)}»</p>` : `
+              <div class="divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto pr-1">
+                ${matches.map(w => `
+                  <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(w.en)}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold">${w.unitBadge}</span>
+                      </div>
+                      <div class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(w.ru)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="speakEnglish('${escapeHtml(w.en).replace(/'/g, "\\'")}', event)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500/15 hover:text-sky-500 transition-colors" title="Озвучить">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                      </button>
+                      <button onclick="toggleStar('${w.id}', event)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 transition-colors ${state.starred.has(w.id) ? 'text-amber-400' : 'text-slate-400 hover:text-amber-400'}" title="В избранное">
+                        <svg class="w-4 h-4" fill="${state.starred.has(w.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <!-- Hero & Overall Progress -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Авиационный английский</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Полный словарь учебника Гречихиной и Мягких • ${totalWords} терминов</p>
+          </div>
+          <div class="sm:w-56">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-500 dark:text-slate-400">Общий прогресс</span>
+              <span class="text-sky-500">${totalPct}%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-500" style="width: ${totalPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div class="relative mb-6">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="text"
+            value="${escapeHtml(state.globalSearch)}"
+            placeholder="Поиск по всему учебнику (EN или RU)..."
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none text-sm sm:text-base transition-all shadow-sm"
+          />
+        </div>
+
+        ${searchHtml}
+
+        <!-- Starred / Favorites Deck -->
+        <button
+          onclick="${starredCount > 0 ? "openUnit('starred')" : "showToast('Добавляйте сложные слова звёздочкой ★')"}"
+          class="w-full mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-rose-500/10 dark:from-amber-500/15 dark:via-orange-500/10 dark:to-rose-500/15 border border-amber-500/30 hover:border-amber-400/60 transition-all flex items-center justify-between gap-4 text-left group"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+            </div>
+            <div>
+              <div class="font-bold text-base sm:text-lg">Сложные слова (Избранное)</div>
+              <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                ${starredCount > 0 ? `Отмечено слов: ${starredCount} — нажмите, чтобы повторить` : 'Пока пусто. Отмечайте трудные слова звёздочкой ★'}
+              </div>
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-amber-500 shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+        </button>
+
+        <!-- Units Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${UNITS_DATA.map(unit => {
+            const total = unit.items.length;
+            const learned = unit.items.filter(w => state.learned.has(w.id)).length;
+            const pct = total ? Math.round((learned / total) * 100) : 0;
+            const isReader = unit.id.startsWith('r');
+            return `
+              <button
+                onclick="openUnit('${unit.id}')"
+                class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/60 dark:hover:border-sky-400/60 hover:shadow-lg hover:shadow-sky-500/5 transition-all text-left flex flex-col justify-between group"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isReader ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">
+                      ${unit.badge}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${total} слов</span>
+                  </div>
+                  <h3 class="font-bold text-base text-slate-900 dark:text-slate-100 group-hover:text-sky-500 transition-colors leading-snug mb-4">
+                    ${unit.title}
+                  </h3>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+                    <span>Изучено: ${learned}/${total}</span>
+                    <span class="${pct === 100 ? 'text-emerald-500' : ''}">${pct}%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-sky-500'} transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const input = document.getElementById('globalSearchInput');
+      if (input) {
+        input.addEventListener('input', (e) => {
+          state.globalSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const newInput = document.getElementById('globalSearchInput');
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+    }
+
+    function clearGlobalSearch() {
+      state.globalSearch = '';
+      render();
+    }
+
+    // =========================================================================
+    // 6. STUDY VIEW (HEADER + TABS + 4 MODES)
+    // =========================================================================
+    function renderStudy(container) {
+      const unit = getActiveUnitMeta();
+      if (!unit || unit.items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="text-lg font-bold mb-2">В этом разделе пока нет слов</p>
+            <button onclick="goHome()" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-500 text-white font-semibold">Вернуться к юнитам</button>
+          </div>
+        `;
+        return;
+      }
+
+      const learnedCount = unit.items.filter(w => state.learned.has(w.id)).length;
+      const pct = Math.round((learnedCount / unit.items.length) * 100);
+
+      const tabs = [
+        { id: 'flashcards', label: 'Карточки', icon: '🗂️' },
+        { id: 'quiz', label: 'Тест', icon: '🎯' },
+        { id: 'write', label: 'Письмо', icon: '✍️' },
+        { id: 'list', label: 'Словарь', icon: '📖' }
+      ];
+
+      container.innerHTML = `
+        <!-- Study Top Controls -->
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="goHome()" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-colors" title="Назад к юнитам">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+            </button>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-500">${unit.badge}</span>
+                <span class="text-xs text-slate-400">•</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${learnedCount}/${unit.items.length} изучено (${pct}%)</span>
+              </div>
+              <h1 class="text-lg sm:text-xl font-extrabold leading-tight">${unit.title}</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleDirection()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+              <span>${state.direction === 'en-ru' ? 'EN → RU' : 'RU → EN'}</span>
+              <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>
+            </button>
+            <button onclick="confirmResetUnit()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 hover:text-rose-500 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors" title="Сбросить прогресс юнита">
+              <span class="hidden sm:inline">Сбросить прогресс</span>
+              <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6">
+          ${tabs.map(t => `
+            <button
+              onclick="switchMode('${t.id}')"
+              class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all ${
+                state.mode === t.id
+                  ? 'bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }"
+            >
+              <span>${t.icon}</span>
+              <span>${t.label}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Active Mode Content -->
+        <div id="modeContent"></div>
+      `;
+
+      const modeEl = document.getElementById('modeContent');
+      if (state.mode === 'flashcards') renderFlashcardsMode(modeEl);
+      else if (state.mode === 'quiz') renderQuizMode(modeEl);
+      else if (state.mode === 'write') renderWriteMode(modeEl);
+      else if (state.mode === 'list') renderListMode(modeEl);
+    }
+
+    function confirmResetUnit() {
+      const unit = getActiveUnitMeta();
+      openConfirmModal(
+        'Сбросить прогресс?',
+        `Все отметки «Знаю» для раздела «${unit.badge}» будут сброшены.`,
+        'Сбросить',
+        () => {
+          unit.items.forEach(w => state.learned.delete(w.id));
+          saveSet(STORAGE_KEYS.learned, state.learned);
+          showToast('Прогресс юнита сброшен');
+          render();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. MODE 1: FLASHCARDS
+    // =========================================================================
+    function renderFlashcardsMode(container) {
+      const deck = state.fcDeck;
+      if (!deck.length) return;
+      const card = deck[state.fcIndex];
+      const isLearned = state.learned.has(card.id);
+      const isStarred = state.starred.has(card.id);
+      const frontText = state.direction === 'en-ru' ? card.en : card.ru;
+      const backText = state.direction === 'en-ru' ? card.ru : card.en;
+      const frontLang = state.direction === 'en-ru' ? 'English' : 'Русский';
+      const backLang = state.direction === 'en-ru' ? 'Русский' : 'English';
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <!-- Counter & Shuffle -->
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-sm font-bold text-slate-500 dark:text-slate-400">
+              Карточка ${state.fcIndex + 1} из ${deck.length}
+            </span>
+            <button
+              onclick="toggleShuffle()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 ${
+                state.fcShuffled
+                  ? 'bg-sky-500/15 border-sky-500/50 text-sky-600 dark:text-sky-400'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+              }"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" /></svg>
+              <span>${state.fcShuffled ? 'Перемешано' : 'Перемешать'}</span>
+            </button>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div id="flashcardZone" onclick="flipCard()" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none mb-5">
+            <div class="flip-card-inner transform-style-3d relative w-full h-full ${state.fcFlipped ? 'rotate-y-180' : ''}">
+              <!-- FRONT -->
+              <div class="backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border-2 ${isLearned ? 'border-emerald-500/50' : 'border-slate-200 dark:border-slate-800'} shadow-xl shadow-slate-900/5 dark:shadow-black/30 p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-widest text-slate-400">${frontLang}</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="speakEnglish('${escapeHtml(card.en).replace(/'/g, "\\'")}', event)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500/20 hover:text-sky-500 transition-colors" title="Озвучить на английском">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                    </button>
+                    <button onclick="toggleStar('${card.id}', event)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 transition-colors ${isStarred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-400'}" title="В избранное">
+                      <svg class="w-5 h-5" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="text-center px-2">
+                  <div class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug break-words">${escapeHtml(frontText)}</div>
+                </div>
+                <div class="text-center text-xs font-medium text-slate-400">Нажмите или пробел, чтобы перевернуть</div>
+              </div>
+
+              <!-- BACK -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-sky-50 to-indigo-50 dark:from-slate-900 dark:to-indigo-950/60 border-2 border-sky-500/50 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-widest text-sky-500">${backLang}</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="speakEnglish('${escapeHtml(card.en).replace(/'/g, "\\'")}', event)" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-sky-500/20 hover:text-sky-500 transition-colors">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                    </button>
+                    <button onclick="toggleStar('${card.id}', event)" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800 transition-colors ${isStarred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-400'}">
+                      <svg class="w-5 h-5" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="text-center px-2">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-sky-700 dark:text-sky-300 leading-snug break-words">${escapeHtml(backText)}</div>
+                </div>
+                <div class="text-center text-xs font-medium text-slate-400">${isLearned ? '✓ Отмечено как изученное' : 'Оцените знание кнопками ниже'}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Know / Still Learning Buttons -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <button onclick="markCard(false)" class="py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-bold text-sm sm:text-base transition-all active:scale-95">
+              ↺ Ещё учу
+            </button>
+            <button onclick="markCard(true)" class="py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-sm sm:text-base transition-all active:scale-95">
+              ✓ Знаю
+            </button>
+          </div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="prevCard()" class="flex-1 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+              <span>Назад</span>
+            </button>
+            <button onclick="nextCard()" class="flex-1 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <span>Вперёд</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+          </div>
+          <p class="text-center text-xs text-slate-400 mt-4 hidden sm:block">Управление с клавиатуры: Пробел — перевернуть, ← / → — переключить карточку</p>
+        </div>
+      `;
+
+      // Touch swipe support on flashcard
+      const zone = document.getElementById('flashcardZone');
+      let touchStartX = 0;
+      zone.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      zone.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 50) {
+          if (dx < 0) nextCard();
+          else prevCard();
+        }
+      }, { passive: true });
+    }
+
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      render();
+    }
+
+    function nextCard() {
+      state.fcFlipped = false;
+      state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+      render();
+    }
+
+    function prevCard() {
+      state.fcFlipped = false;
+      state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+      render();
+    }
+
+    function markCard(known) {
+      const card = state.fcDeck[state.fcIndex];
+      toggleLearned(card.id, known);
+      nextCard();
+    }
+
+    function toggleShuffle() {
+      initFlashcards(!state.fcShuffled);
+      render();
+    }
+
+    // =========================================================================
+    // 8. MODE 2: QUIZ
+    // =========================================================================
+    function renderQuizMode(container) {
+      if (state.quizIndex >= state.quizQueue.length) {
+        const total = state.quizQueue.length;
+        const pct = total ? Math.round((state.quizScore / total) * 100) : 0;
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-lg">
+            <div class="text-5xl mb-3">${pct >= 80 ? '🏆' : pct >= 50 ? '✈️' : '📚'}</div>
+            <h2 class="text-2xl font-extrabold mb-1">Тест завершён!</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Результат: <span class="font-bold text-sky-500">${state.quizScore} из ${total}</span> (${pct}%)</p>
+
+            ${state.quizMistakes.length > 0 ? `
+              <div class="text-left mb-6 bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 max-h-60 overflow-y-auto">
+                <div class="text-xs font-bold uppercase tracking-wider text-rose-500 mb-2">Ошибки (${state.quizMistakes.length}):</div>
+                <div class="divide-y divide-slate-200 dark:divide-slate-800">
+                  ${state.quizMistakes.map(w => `
+                    <div class="py-2 text-sm">
+                      <span class="font-bold">${escapeHtml(w.en)}</span> — <span class="text-slate-500 dark:text-slate-400">${escapeHtml(w.ru)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `<p class="text-emerald-500 font-bold mb-6">Идеально! Ни одной ошибки!</p>`}
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              ${state.quizMistakes.length > 0 ? `
+                <button onclick="retryQuizMistakes()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition-colors">Повторить ошибки (${state.quizMistakes.length})</button>
+              ` : ''}
+              <button onclick="restartQuiz()" class="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition-colors">Пройти заново</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const current = state.quizQueue[state.quizIndex];
+      const promptText = state.direction === 'en-ru' ? current.en : current.ru;
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <!-- Stats Bar -->
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-4 px-1">
+            <span class="text-slate-500 dark:text-slate-400">Вопрос ${state.quizIndex + 1} / ${state.quizQueue.length}</span>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-500">Счёт: ${state.quizScore}</span>
+              <span class="text-amber-500">🔥 Серия: ${state.quizStreak}</span>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 mb-4 shadow-sm text-center relative">
+            ${state.direction === 'en-ru' ? `
+              <button onclick="speakEnglish('${escapeHtml(current.en).replace(/'/g, "\\'")}', event)" class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-sky-500 transition-colors" title="Озвучить">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+              </button>
+            ` : ''}
+            <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Выберите перевод</div>
+            <div class="text-2xl sm:text-3xl font-extrabold break-words">${escapeHtml(promptText)}</div>
+          </div>
+
+          <!-- Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            ${state.quizOptions.map((opt, idx) => {
+              const label = state.direction === 'en-ru' ? opt.ru : opt.en;
+              let btnStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-sky-500';
+              if (state.quizAnswered) {
+                if (opt.id === current.id) {
+                  btnStyle = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300';
+                } else if (idx === state.quizSelectedIdx) {
+                  btnStyle = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                } else {
+                  btnStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 opacity-50';
+                }
+              }
+              return `
+                <button
+                  onclick="answerQuiz(${idx})"
+                  ${state.quizAnswered ? 'disabled' : ''}
+                  class="p-4 rounded-2xl border-2 text-left font-semibold text-sm sm:text-base transition-all ${btnStyle}"
+                >
+                  <span class="inline-block w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-center leading-6 mr-2 text-slate-500">${idx + 1}</span>
+                  ${escapeHtml(label)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${state.quizAnswered ? `
+            <button onclick="nextQuizQuestion()" class="w-full py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-base shadow-lg shadow-sky-500/20 transition-all">
+              Следующий вопрос →
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      state.quizSelectedIdx = idx;
+      const current = state.quizQueue[state.quizIndex];
+      const chosen = state.quizOptions[idx];
+      if (chosen.id === current.id) {
+        state.quizScore++;
+        state.quizStreak++;
+        toggleLearned(current.id, true);
+      } else {
+        state.quizStreak = 0;
+        if (!state.quizMistakes.some(m => m.id === current.id)) {
+          state.quizMistakes.push(current);
+        }
+      }
+      render();
+    }
+
+    function nextQuizQuestion() {
+      state.quizIndex++;
+      prepareQuizQuestion();
+      render();
+    }
+
+    function restartQuiz() {
+      initQuiz();
+      render();
+    }
+
+    function retryQuizMistakes() {
+      initQuiz([...state.quizMistakes]);
+      render();
+    }
+
+    // =========================================================================
+    // 9. MODE 3: WRITE (ACTIVE RECALL)
+    // =========================================================================
+    function renderWriteMode(container) {
+      if (state.writeIndex >= state.writeQueue.length) {
+        const total = state.writeQueue.length;
+        const pct = total ? Math.round((state.writeScore / total) * 100) : 0;
+        container.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-lg">
+            <div class="text-5xl mb-3">✍️</div>
+            <h2 class="text-2xl font-extrabold mb-1">Раунд письма завершён!</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Верно написано: <span class="font-bold text-sky-500">${state.writeScore} из ${total}</span> (${pct}%)</p>
+            <button onclick="initWrite(); render();" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm">Начать заново</button>
+          </div>
+        `;
+        return;
+      }
+
+      const current = state.writeQueue[state.writeIndex];
+      const promptText = state.direction === 'en-ru' ? current.en : current.ru;
+      const targetText = state.direction === 'en-ru' ? current.ru : current.en;
+      const targetLangLabel = state.direction === 'en-ru' ? 'Введите перевод на русском' : 'Введите перевод на английском';
+
+      let hintText = '';
+      if (state.writeHintLevel > 0) {
+        const cleanTarget = targetText.replace(/^to\s+/i, '');
+        const revealLen = Math.min(cleanTarget.length, state.writeHintLevel * 2 + 1);
+        hintText = cleanTarget.slice(0, revealLen) + (revealLen < cleanTarget.length ? '...' : '');
+      }
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-4 px-1">
+            <span class="text-slate-500 dark:text-slate-400">Слово ${state.writeIndex + 1} / ${state.writeQueue.length}</span>
+            <span class="text-emerald-500">Верно: ${state.writeScore}</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">${targetLangLabel}</span>
+              ${state.direction === 'en-ru' ? `
+                <button onclick="speakEnglish('${escapeHtml(current.en).replace(/'/g, "\\'")}', event)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-sky-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                </button>
+              ` : ''}
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold mb-5 break-words">${escapeHtml(promptText)}</div>
+
+            ${hintText && !state.writeStatus ? `
+              <div class="mb-4 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-sm font-semibold">
+                Подсказка: <span class="font-mono">${escapeHtml(hintText)}</span>
+              </div>
+            ` : ''}
+
+            <form id="writeForm" onsubmit="submitWrite(event)" class="space-y-3">
+              <input
+                id="writeInput"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                value="${escapeHtml(state.writeLastInput)}"
+                ${state.writeStatus ? 'disabled' : ''}
+                placeholder="Ваш ответ..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 ${
+                  state.writeStatus === 'correct' ? 'border-emerald-500' :
+                  state.writeStatus === 'wrong' ? 'border-rose-500' :
+                  'border-slate-200 dark:border-slate-800 focus:border-sky-500'
+                } outline-none text-base font-semibold transition-colors"
+              />
+
+              ${!state.writeStatus ? `
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <button type="submit" class="flex-1 py-3 px-5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition-colors">Проверить</button>
+                  <button type="button" onclick="showWriteHint()" class="py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm transition-colors">Подсказка</button>
+                  <button type="button" onclick="revealWrite()" class="py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 font-bold text-sm transition-colors">Не знаю</button>
+                </div>
+              ` : `
+                <div class="p-4 rounded-2xl ${state.writeStatus === 'correct' ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 border border-rose-500/40 text-rose-700 dark:text-rose-300'}">
+                  <div class="font-bold text-sm mb-1">${state.writeStatus === 'correct' ? '✓ Отлично, верно!' : 'Правильный ответ:'}</div>
+                  <div class="text-base font-extrabold">${escapeHtml(targetText)}</div>
+                </div>
+                <button type="button" onclick="nextWriteWord()" class="w-full py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-base transition-colors">
+                  Дальше →
+                </button>
+              `}
+            </form>
+          </div>
+        </div>
+      `;
+
+      const inp = document.getElementById('writeInput');
+      if (inp && !state.writeStatus) inp.focus();
+    }
+
+    function submitWrite(e) {
+      e.preventDefault();
+      if (state.writeStatus) {
+        nextWriteWord();
+        return;
+      }
+      const inp = document.getElementById('writeInput');
+      const val = inp ? inp.value : '';
+      state.writeLastInput = val;
+      const current = state.writeQueue[state.writeIndex];
+      const target = state.direction === 'en-ru' ? current.ru : current.en;
+      if (checkWriteAnswer(val, target)) {
+        state.writeStatus = 'correct';
+        state.writeScore++;
+        toggleLearned(current.id, true);
+      } else {
+        state.writeStatus = 'wrong';
+      }
+      render();
+    }
+
+    function showWriteHint() {
+      state.writeHintLevel++;
+      const inp = document.getElementById('writeInput');
+      if (inp) state.writeLastInput = inp.value;
+      render();
+    }
+
+    function revealWrite() {
+      state.writeStatus = 'revealed';
+      render();
+    }
+
+    function nextWriteWord() {
+      state.writeIndex++;
+      state.writeHintLevel = 0;
+      state.writeStatus = null;
+      state.writeLastInput = '';
+      render();
+    }
+
+    // =========================================================================
+    // 10. MODE 4: LIST (DICTIONARY)
+    // =========================================================================
+    function renderListMode(container) {
+      const unit = getActiveUnitMeta();
+      const q = state.listSearch.trim().toLowerCase();
+      const filtered = q
+        ? unit.items.filter(w => w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q))
+        : unit.items;
+
+      container.innerHTML = `
+        <div class="mb-4 relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+          <input
+            id="listSearchInput"
+            type="text"
+            value="${escapeHtml(state.listSearch)}"
+            placeholder="Фильтр слов в этом юните..."
+            class="w-full pl-12 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-sky-500 outline-none text-sm"
+          />
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden shadow-sm">
+          ${filtered.length === 0 ? `<div class="p-8 text-center text-sm text-slate-500">Слова не найдены</div>` : filtered.map(w => {
+            const isLearned = state.learned.has(w.id);
+            const isStarred = state.starred.has(w.id);
+            return `
+              <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base break-words">${escapeHtml(w.en)}</div>
+                  <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 break-words">${escapeHtml(w.ru)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="toggleLearned('${w.id}', null, event); render();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${isLearned ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-400 hover:text-slate-600'}" title="Отметить изученным">
+                    ${isLearned ? '✓ Знаю' : 'Учу'}
+                  </button>
+                  <button onclick="speakEnglish('${escapeHtml(w.en).replace(/'/g, "\\'")}', event)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-sky-500 transition-colors" title="Озвучить">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                  </button>
+                  <button onclick="toggleStar('${w.id}', event)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 transition-colors ${isStarred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-400'}" title="В избранное">
+                    <svg class="w-4 h-4" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const inp = document.getElementById('listSearchInput');
+      if (inp) {
+        inp.addEventListener('input', e => {
+          state.listSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const newInp = document.getElementById('listSearchInput');
+          if (newInp) {
+            newInp.focus();
+            newInp.setSelectionRange(pos, pos);
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 11. KEYBOARD SHORTCUTS & BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (state.view === 'study' && state.mode === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.code === 'ArrowRight') {
+          nextCard();
+        } else if (e.code === 'ArrowLeft') {
+          prevCard();
+        }
+      }
+    });
+
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
